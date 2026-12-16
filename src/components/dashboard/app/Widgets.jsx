@@ -198,8 +198,18 @@ export function PnlCalendar({ totals, year, month, onMonthChange, onSelectDay })
   for (let i = 0; i < first.getDay(); i++) cells.push(null);
   for (let d = 1; d <= last; d++) cells.push(new Date(year, month, d));
   const todayKey = dayKey(new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate()));
-  const titleRaw = first.toLocaleDateString(locale, { month: "long", year: "numeric" });
-  const title = titleRaw.charAt(0).toUpperCase() + titleRaw.slice(1);
+  // Month and year are picked separately: years go from the oldest day with
+  // trades to the newest (always including the current and the shown year).
+  const nowYear = new Date().getFullYear();
+  const tradeYears = Object.keys(totals).map((k) => Number(k.slice(0, 4))).filter((y) => !isNaN(y));
+  const minYear = Math.min(nowYear, year, ...tradeYears);
+  const maxYear = Math.max(nowYear, year, ...tradeYears);
+  const years = Array.from({ length: maxYear - minYear + 1 }, (_, i) => maxYear - i);
+  const monthNames = Array.from({ length: 12 }, (_, m) => {
+    const name = new Date(2000, m, 1).toLocaleDateString(locale, { month: "long" });
+    return name.charAt(0).toUpperCase() + name.slice(1);
+  });
+  const isCurrentMonth = year === nowYear && month === new Date().getMonth();
   const weekdays = [0, 1, 2, 3, 4, 5, 6].map((i) =>
     new Date(2023, 0, 1 + i).toLocaleDateString(locale, { weekday: "short" }).replace(".", ""),
   );
@@ -214,7 +224,31 @@ export function PnlCalendar({ totals, year, month, onMonthChange, onSelectDay })
     <div className="app-card app-col-2">
       <div className="app-card-head">
         <div>
-          <h3 className="app-card-title">{title}</h3>
+          <div style={{ display: "flex", gap: 6, flexWrap: "wrap", alignItems: "center" }}>
+            <select
+              className="app-select"
+              style={{ width: "auto" }}
+              value={month}
+              onChange={(e) => onMonthChange(year, Number(e.target.value))}
+              aria-label={t("Mes")}
+            >
+              {monthNames.map((name, m) => <option key={m} value={m}>{name}</option>)}
+            </select>
+            <select
+              className="app-select"
+              style={{ width: "auto" }}
+              value={year}
+              onChange={(e) => onMonthChange(Number(e.target.value), month)}
+              aria-label={t("Año")}
+            >
+              {years.map((y) => <option key={y} value={y}>{y}</option>)}
+            </select>
+            {!isCurrentMonth && (
+              <button type="button" className="app-btn" onClick={() => onMonthChange(nowYear, new Date().getMonth())}>
+                {t("Hoy")}
+              </button>
+            )}
+          </div>
           <div className={`app-small num ${toneClass(monthTotal)}`} style={{ marginTop: 2 }}>{t("Mes")}: {money(monthTotal, { decimals: 2 })}</div>
         </div>
         <div style={{ display: "flex", gap: 6 }}>

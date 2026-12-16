@@ -6,7 +6,7 @@ const API_URL = import.meta.env.VITE_API_URL;
 
 /**
  * Import Trades Page.
- * Provides functionality to import trades from MT5 Excel/CSV exports.
+ * Imports trades from MT5 Excel/CSV reports and FX Replay CSV exports.
  * 
  * Features:
  * - Select target account.
@@ -69,7 +69,15 @@ export default function ImportTrades() {
       setProgress(100);
       try {
         const data = JSON.parse(xhr.responseText);
-        setResult(data);
+        if (xhr.status >= 400 || data?.error) {
+          alert(t(typeof data?.error === "string" ? data.error : "Import failed"));
+        } else {
+          setResult({
+            imported: Number(data?.imported) || 0,
+            skipped: Number(data?.skipped) || 0,
+            errors: Array.isArray(data?.errors) ? data.errors.map((e) => (typeof e === "string" ? e : JSON.stringify(e))) : [],
+          });
+        }
       } catch {
         console.error("Respuesta no JSON:", xhr.responseText);
         alert(t("Error en la respuesta del servidor"));

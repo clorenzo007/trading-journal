@@ -1,16 +1,16 @@
 import WizardCard from "./WizardCard";
 import { useLanguage } from "../../context/LanguageContext";
-import { MODEL_CHECKLIST, DAILY_BIAS, biasAlignment } from "../../utils/model";
+import { MODEL_CHECKLIST, DAILY_BIAS } from "../../utils/model";
 
 /**
  * Wizard Step: Entry model checklist.
  * Captures the daily bias and which confluences of the model were present.
+ * The with/against-bias hint lives in the Entry step: direction isn't chosen yet here.
  * Used later by the dashboard to measure which confluences actually pay.
  */
 export default function StepModel({ trade, setTrade, onNext, onBack }) {
   const { t } = useLanguage();
   const selected = trade.confluences || [];
-  const align = biasAlignment(trade);
 
   const toggle = (key) => {
     const next = selected.includes(key)
@@ -45,21 +45,6 @@ export default function StepModel({ trade, setTrade, onNext, onBack }) {
               </button>
             ))}
           </div>
-          {align && (
-            <div
-              className={`mt-2 text-sm ${
-                align === "with"
-                  ? "text-emerald-400"
-                  : align === "against"
-                    ? "text-amber-400"
-                    : "text-zinc-400"
-              }`}
-            >
-              {align === "with" && t("A favor del sesgo")}
-              {align === "against" && t("⚠ Contra el sesgo del diario")}
-              {align === "neutral" && t("Sin sesgo claro")}
-            </div>
-          )}
         </div>
 
         {/* CONFLUENCES */}
