@@ -24,6 +24,7 @@ import { useAuth } from "../context/AuthContext";
 import { useLanguage } from "../context/LanguageContext";
 import Modal from "../components/ui/Modal";
 import ConfirmModal from "../components/ui/ConfirmModal";
+import ReferenceManager from "../components/setup/ReferenceManager";
 import {
   Shield,
   Key,
@@ -50,6 +51,9 @@ import {
   Settings2,
   Wallet,
   AlertTriangle,
+  BookOpen,
+  Globe,
+  PlayCircle,
 } from "lucide-react";
 
 // =============================================================================
@@ -117,6 +121,34 @@ const USERS_SECTION = {
   icon: Users,
 };
 
+// Material de referencia: lo ven todos, pero sólo los admins lo administran.
+const REFERENCE_SECTIONS = [
+  {
+    id: "ref_book",
+    group: "Material de referencia",
+    label: "Libros",
+    hint: "Libros con su portada, el PDF y/o un link para abrirlos.",
+    icon: BookOpen,
+    reference: "book",
+  },
+  {
+    id: "ref_site",
+    group: "Material de referencia",
+    label: "Sitios de interés",
+    hint: "Páginas web útiles para el trading.",
+    icon: Globe,
+    reference: "site",
+  },
+  {
+    id: "ref_media",
+    group: "Material de referencia",
+    label: "Podcasts/Videos inspiradores",
+    hint: "Podcasts y videos con el link para verlos o escucharlos.",
+    icon: PlayCircle,
+    reference: "media",
+  },
+];
+
 function listApiFor(section) {
   if (section.api) return section.api;
   return {
@@ -134,10 +166,12 @@ export default function Setup() {
   const { user: authUser } = useAuth();
   const { t } = useLanguage();
   const isAdmin = authUser?.role === "admin";
-  const [activeId, setActiveId] = useState("strategies");
+  const [activeId, setActiveId] = useState(
+    () => new URLSearchParams(window.location.search).get("section") || "strategies",
+  );
   const [toast, setToast] = useState(null);
 
-  const sections = useMemo(() => (isAdmin ? [...SECTIONS, USERS_SECTION] : SECTIONS), [isAdmin]);
+  const sections = useMemo(() => (isAdmin ? [...SECTIONS, ...REFERENCE_SECTIONS, USERS_SECTION] : SECTIONS), [isAdmin]);
   const active = sections.find((s) => s.id === activeId) || sections[0];
 
   const notify = useCallback((message, type = "success") => {
@@ -219,6 +253,8 @@ export default function Setup() {
 
             {active.id === "users" ? (
               <UserManager notify={notify} currentUserId={authUser?._id} />
+            ) : active.reference ? (
+              <ReferenceManager key={active.id} category={active.reference} notify={notify} />
             ) : (
               <ItemManager key={active.id} section={active} notify={notify} />
             )}
