@@ -2,7 +2,7 @@ import { useState } from "react";
 import { NavLink, Outlet, useNavigate } from "react-router-dom";
 import {
   LayoutDashboard, List, HeartPulse, CalendarX, Crosshair, BookOpen, Upload,
-  Wallet, Settings, CircleHelp, Plus, LogOut, MoreHorizontal, X,
+  Wallet, Settings, Library, CircleHelp, Plus, LogOut, MoreHorizontal, X,
 } from "lucide-react";
 import LoadingBar from "./LoadingBar";
 import Watermark from "./Watermark";
@@ -23,6 +23,7 @@ const NAV_ITEMS = [
   { to: "/import", label: "Import Trades", icon: Upload },
   { to: "/accounts", label: "Accounts", icon: Wallet },
   { to: "/setup", label: "Setup", icon: Settings },
+  { to: "/reference", label: "Material de referencia", icon: Library },
   { to: "/help", label: "Ayuda", icon: CircleHelp },
 ];
 
