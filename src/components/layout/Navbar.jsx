@@ -100,6 +100,11 @@ export default function Navbar() {
               </NavLink>
             </li>
             <li className="nav-item">
+              <NavLink to="/reference" className={linkClass} onClick={() => setIsNavCollapsed(true)}>
+                {t("Material de referencia")}
+              </NavLink>
+            </li>
+            <li className="nav-item">
               <NavLink to="/help" className={linkClass} onClick={() => setIsNavCollapsed(true)}>
                 {t("Ayuda")}
               </NavLink>

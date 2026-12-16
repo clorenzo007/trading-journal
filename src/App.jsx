@@ -13,6 +13,7 @@ import Accounts from "./pages/Accounts";
 import Trades from "./pages/Trades";
 import Setup from "./pages/Setup";
 import Help from "./pages/Help";
+import Reference from "./pages/Reference";
 import NoTradeDays from "./pages/NoTradeDays";
 import EmotionalAnalysis from "./pages/EmotionalAnalysis";
 import StatusBar from "./components/layout/StatusBar";
@@ -54,6 +55,7 @@ export default function App() {
           <Route path="import" element={<ImportTrades />} />
           <Route path="accounts" element={<Accounts />} />
           <Route path="setup" element={<Setup />} />
+          <Route path="reference" element={<Reference />} />
           <Route path="help" element={<Help />} />
         </Route>
       </Route>
