@@ -36,7 +36,8 @@ export default function StatusBar() {
 
   useEffect(() => {
     const handleKeydown = (e) => {
-      setCapsLock(e.getModifierState('CapsLock'));
+      // Autofill and some extensions fire plain Events without getModifierState
+      if (typeof e.getModifierState === 'function') setCapsLock(e.getModifierState('CapsLock'));
     };
     const handleMousedown = (e) => {
       if (e.getModifierState) setCapsLock(e.getModifierState('CapsLock'));

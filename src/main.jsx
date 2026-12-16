@@ -5,6 +5,7 @@ import "./index.css";
 import "bootstrap/dist/css/bootstrap.min.css";
 import "./styles/app.css";
 import App from "./App.jsx";
+import ErrorBoundary from "./components/layout/ErrorBoundary";
 import { AuthProvider } from "./context/AuthContext";
 import { AccountProvider } from "./context/AccountContext";
 import { LanguageProvider } from "./context/LanguageContext";
@@ -12,6 +13,7 @@ import { ThemeProvider } from "./context/ThemeContext";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
+    <ErrorBoundary>
     <ThemeProvider>
     <LanguageProvider>
     <BrowserRouter>
@@ -23,5 +25,6 @@ createRoot(document.getElementById("root")).render(
     </BrowserRouter>
     </LanguageProvider>
     </ThemeProvider>
+    </ErrorBoundary>
   </StrictMode>,
 );
