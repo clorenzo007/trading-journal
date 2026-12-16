@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { createPortal } from "react-dom";
 import { useLanguage } from "../../context/LanguageContext";
 
 export default function EconomicCalendarFullscreen({ onClose }) {
@@ -9,9 +10,11 @@ export default function EconomicCalendarFullscreen({ onClose }) {
     return () => window.removeEventListener("keydown", esc);
   }, [onClose]);
 
-  return (
+  // Rendered on <body> so no layout container (sidebar, mobile bars) can sit above it
+  return createPortal(
     <div
-      className="fixed inset-0 bg-black/95 z-[999] flex flex-col"
+      className="fixed inset-0 bg-black/95 flex flex-col"
+      style={{ zIndex: 2000 }}
       onClick={onClose}
     >
       <div className="flex justify-between items-center p-4 border-b border-zinc-800">
@@ -30,6 +33,7 @@ export default function EconomicCalendarFullscreen({ onClose }) {
         title={t("Economic Calendar")}
         onClick={(e) => e.stopPropagation()}
       />
-    </div>
+    </div>,
+    document.body,
   );
 }
