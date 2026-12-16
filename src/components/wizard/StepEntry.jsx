@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import WizardCard from "./WizardCard";
 import { useLanguage } from "../../context/LanguageContext";
+import { biasAlignment } from "../../utils/model";
 
 // 👉 Fecha y hora LOCAL en formato datetime-local
 function nowLocalDatetime() {
@@ -29,6 +30,9 @@ export default function StepEntry({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  // Compared only once the direction is picked here (the bias is set in the step before)
+  const align = trade.daily_bias && trade.daily_bias !== "Neutral" ? biasAlignment(trade) : null;
+
   const price = Number(trade.entry_price);
   const size = Number(trade.position_size);
 
@@ -56,6 +60,11 @@ export default function StepEntry({
               </button>
             ))}
           </div>
+          {align && (
+            <div className={`mt-2 text-sm ${align === "with" ? "text-emerald-400" : "text-amber-400"}`}>
+              {align === "with" ? t("A favor del sesgo") : t("⚠ Contra el sesgo del diario")}
+            </div>
+          )}
         </div>
 
         {/* ENTRY DATE */}
