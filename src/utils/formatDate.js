@@ -21,7 +21,7 @@ export function formatNYSEDate(date, options = {}) {
             timeZone: NYSE_TIMEZONE,
             ...options,
         });
-    } catch (err) {
+    } catch {
         return "-";
     }
 }
@@ -41,7 +41,7 @@ export function formatNYSETime(date, options = {}) {
             timeZone: NYSE_TIMEZONE,
             ...options,
         });
-    } catch (err) {
+    } catch {
         return "-";
     }
 }
@@ -61,7 +61,7 @@ export function formatNYSEDateTime(date, options = {}) {
             timeZone: NYSE_TIMEZONE,
             ...options,
         });
-    } catch (err) {
+    } catch {
         return "-";
     }
 }

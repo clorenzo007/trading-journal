@@ -15,7 +15,8 @@ export const AccountProvider = ({ children }) => {
 
   const [accounts, setAccounts] = useState([]);
   const [activeAccount, setActiveAccount] = useState(null);
-  const [loading, setLoading] = useState(true);
+  // Token whose accounts are loaded; loading = the current token's aren't yet
+  const [loadedToken, setLoadedToken] = useState(null);
 
   // ✅ Normaliza cualquier formato de respuesta
   const normalizeList = (res) => {
@@ -54,20 +55,17 @@ export const AccountProvider = ({ children }) => {
   };
 
   useEffect(() => {
-    if (authLoading) return;
-
-    if (!token) {
-      setAccounts([]);
-      setActiveAccount(null);
-      setLoading(false);
-      return;
-    }
-
-    setLoading(true);
+    if (authLoading || !token) return;
+    let alive = true;
+    // refreshAccounts sets state only after its request resolves (after an await)
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     refreshAccounts()
       .catch((err) => console.error("REFRESH ACCOUNTS ERROR:", err))
-      .finally(() => setLoading(false));
-  }, [token, authLoading]);
+      .finally(() => alive && setLoadedToken(token));
+    return () => { alive = false; };
+  }, [token, authLoading]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const loading = authLoading || (Boolean(token) && loadedToken !== token);
 
   // Elegir la cuenta EN USO. Si no estaba activa, la activa (sin tocar las demás).
   const changeAccount = async (id) => {
@@ -94,9 +92,10 @@ export const AccountProvider = ({ children }) => {
   return (
     <AccountContext.Provider
       value={{
-        accounts,
+        // Logged out: nothing from the previous session is shown
+        accounts: token ? accounts : [],
         setAccounts,
-        activeAccount,
+        activeAccount: token ? activeAccount : null,
         changeAccount,
         setAccountStatus,
         refreshAccounts,

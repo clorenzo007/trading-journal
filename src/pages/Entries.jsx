@@ -295,7 +295,7 @@ function SetupModal({ initial, onClose, onSaved }) {
         saved = await createSetup(payload);
       }
       onSaved(saved);
-    } catch (err) {
+    } catch {
       alert(t("Error guardando setup"));
     } finally {
       setLoading(false);

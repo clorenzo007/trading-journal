@@ -65,7 +65,7 @@ export default function TradesTable({ trades = [], onRefresh }) {
       await deleteTrades(Array.from(selectedIds));
       setSelectedIds(new Set());
       onRefresh();
-    } catch (err) {
+    } catch {
       alert(tr("Error deleting trades"));
     } finally {
       setDeleting(false);

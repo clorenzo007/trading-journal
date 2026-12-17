@@ -56,7 +56,7 @@ export default function Admin() {
         body: JSON.stringify({ role: newRole }),
       });
       load();
-    } catch (err) {
+    } catch {
       alert("Error changing role");
     }
   }

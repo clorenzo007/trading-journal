@@ -39,7 +39,7 @@ export async function api(path, options = {}) {
     let data;
     try {
       data = JSON.parse(text);
-    } catch (err) {
+    } catch {
       console.error(`API JSON Parse Error [${res.status}]:`, text);
       throw new Error(`Server returned non-JSON response (${res.status} ${res.statusText})`);
     }

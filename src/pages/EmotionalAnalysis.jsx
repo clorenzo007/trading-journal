@@ -130,37 +130,40 @@ function IntensityCard({ rows }) {
  * emotional decisions that cost money, built from the journal's emotion fields,
  * the execution review and the sequence of trades.
  */
+const EMPTY = [];
+
 export default function EmotionalAnalysis() {
   const { t, locale } = useLanguage();
   const navigate = useNavigate();
   const money = useMoney();
   const { activeAccount, loading: accountLoading } = useAccount();
-  const [trades, setTrades] = useState([]);
-  const [loading, setLoading] = useState(true);
+  // Trades of the account they belong to; loading = the active account's aren't here yet
+  const [loaded, setLoaded] = useState({ accountId: null, trades: [] });
   const [period, setPeriod] = useState("90");
   const [now] = useState(() => Date.now());
   const [showAll, setShowAll] = useState(false);
   const [checks, toggleCheck] = useWeeklyChecks(activeAccount?._id);
 
   useEffect(() => {
-    if (accountLoading) return;
-    if (!activeAccount?._id) { setLoading(false); setTrades([]); return; }
+    const accountId = activeAccount?._id;
+    if (accountLoading || !accountId) return;
     let alive = true;
-    setLoading(true);
     getTrades()
       .then((data) => {
         if (!alive) return;
         const list = Array.isArray(data) ? data : [];
-        setTrades(list);
+        setLoaded({ accountId, trades: list });
         // Backtests usually hold old dates: show everything when the last 90 days are too few.
         const from = Date.now() - 90 * 86400000;
         const recent = list.filter((tr) => tr.entry_date && new Date(tr.entry_date).getTime() >= from).length;
         if (recent < 3 && list.length >= 3) setPeriod("all");
       })
-      .catch(() => alive && setTrades([]))
-      .finally(() => alive && setLoading(false));
+      .catch(() => alive && setLoaded({ accountId, trades: [] }));
     return () => { alive = false; };
   }, [activeAccount?._id, accountLoading]);
+
+  const trades = loaded.accountId && loaded.accountId === activeAccount?._id ? loaded.trades : EMPTY;
+  const loading = Boolean(activeAccount?._id) && loaded.accountId !== activeAccount?._id;
 
   const inPeriod = useMemo(() => {
     const p = PERIODS.find((x) => x.key === period);

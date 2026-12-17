@@ -5,8 +5,7 @@ import {
   getConcepts, 
   createConcept, 
   updateConcept, 
-  deleteConcept, 
-  updateConceptsOrder 
+  deleteConcept
 } from "../api/concepts";
 import { Plus, Edit2, Trash2, Save, MoveVertical, Image as ImageIcon, X } from "lucide-react";
 import ConceptFormModal from "../components/concepts/ConceptFormModal";
@@ -84,12 +83,15 @@ export default function Concepts() {
 
   return (
     <div className="w-full px-6 py-6 fade-in">
-      <ConceptFormModal 
-        isOpen={isModalOpen} 
-        onClose={() => setIsModalOpen(false)} 
-        onSubmit={handeSave}
-        initialData={editingConcept}
-      />
+      {isModalOpen && (
+        <ConceptFormModal
+          key={editingConcept?._id || "new"}
+          isOpen
+          onClose={() => setIsModalOpen(false)}
+          onSubmit={handeSave}
+          initialData={editingConcept}
+        />
+      )}
 
       {/* Lightbox Modal */}
       {selectedImage && (

@@ -72,7 +72,7 @@ function StrategyManager() {
       await createStrategy({ title });
       setTitle("");
       load();
-    } catch (err) {
+    } catch {
       alert("Error adding strategy");
     } finally {
       setLoading(false);
@@ -157,7 +157,7 @@ function PatternManager() {
       await createPattern({ title });
       setTitle("");
       load();
-    } catch (err) {
+    } catch {
       alert("Error adding pattern");
     } finally {
       setLoading(false);
