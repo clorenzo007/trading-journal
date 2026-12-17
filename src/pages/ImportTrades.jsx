@@ -4,9 +4,17 @@ import { useLanguage, getLocale } from "../context/LanguageContext";
 
 const API_URL = import.meta.env.VITE_API_URL;
 
+// Where the file comes from: decides which format the backend reads it with
+const SOURCES = [
+  { id: "topstepx", name: "TopstepX", hint: "Pestaña Trades → Export (.csv)" },
+  { id: "fxreplay", name: "FX Replay", hint: "Exportación de trades (.csv)" },
+  { id: "mt5", name: "MetaTrader 5", hint: "Reporte del historial (.xlsx o .csv)" },
+];
+
 /**
  * Import Trades Page.
- * Imports trades from MT5 Excel/CSV reports and FX Replay CSV exports.
+ * Imports trades from TopstepX, FX Replay and MT5 exports. The user picks the
+ * source first, so the file is read in that format; times are stored in NY time.
  * 
  * Features:
  * - Select target account.
@@ -19,6 +27,7 @@ export default function ImportTrades() {
     loading: accountLoading,
   } = useAccount();
 
+  const [source, setSource] = useState("");
   const [file, setFile] = useState(null);
   const [loading, setLoading] = useState(false);
   const [progress, setProgress] = useState(0);
@@ -26,6 +35,10 @@ export default function ImportTrades() {
   const { t } = useLanguage();
 
   const upload = () => {
+    if (!source) {
+      alert(t("Elegí el origen del archivo."));
+      return;
+    }
     if (!file) {
       alert(t("Por favor, seleccioná un archivo."));
       return;
@@ -36,6 +49,9 @@ export default function ImportTrades() {
     }
 
     const form = new FormData();
+    form.append("source", source);
+    // Times without an offset in the file are read in this zone, then moved to NY time
+    form.append("timezone", Intl.DateTimeFormat().resolvedOptions().timeZone || "");
     form.append("file", file);
 
     setLoading(true);
@@ -133,10 +149,38 @@ export default function ImportTrades() {
         </div>
       </div>
 
+      {/* Source */}
+      <div className="space-y-3">
+        <label className="block text-sm font-medium text-zinc-300">{t("1. ¿De dónde viene el archivo?")}</label>
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          {SOURCES.map((s) => (
+            <button
+              key={s.id}
+              type="button"
+              onClick={() => { setSource(s.id); setResult(null); }}
+              aria-pressed={source === s.id}
+              className={`text-left rounded-xl border p-4 transition-all ${
+                source === s.id
+                  ? "border-indigo-500 bg-indigo-500/10"
+                  : "border-zinc-800 bg-zinc-950/30 hover:border-zinc-600"
+              }`}
+            >
+              <div className="font-semibold text-white">{s.name}</div>
+              <div className="text-xs text-zinc-400 mt-1">{t(s.hint)}</div>
+            </button>
+          ))}
+        </div>
+        {source === "topstepx" && (
+          <p className="text-xs text-zinc-500">
+            {t("TopstepX exporta en la hora de tu computadora; al importar se pasa a hora de Nueva York. Los trades que ya cargaste a mano no se duplican.")}
+          </p>
+        )}
+      </div>
+
       {/* File Upload Zone */}
       <div className="space-y-4">
-        <label className="block text-sm font-medium text-zinc-300">{t("Archivo de operaciones")}</label>
-        <div className="relative group border-2 border-dashed border-zinc-800 hover:border-indigo-500/50 rounded-xl p-8 text-center transition-all bg-zinc-950/30 hover:bg-zinc-950/50 cursor-pointer">
+        <label className="block text-sm font-medium text-zinc-300">{t("2. Archivo de operaciones")}</label>
+        <div className={`relative group ${source ? "" : "opacity-40 pointer-events-none"} border-2 border-dashed border-zinc-800 hover:border-indigo-500/50 rounded-xl p-8 text-center transition-all bg-zinc-950/30 hover:bg-zinc-950/50 cursor-pointer`}>
           <input
             type="file"
             accept=".xlsx,.csv"
@@ -165,9 +209,9 @@ export default function ImportTrades() {
       <div className="flex justify-end">
         <button
           onClick={upload}
-          disabled={loading || !file || !activeAccount}
+          disabled={loading || !source || !file || !activeAccount}
           className={`w-full sm:w-auto px-6 py-3 rounded-lg font-semibold shadow-md transition-all duration-200 flex items-center justify-center gap-2 ${
-            loading || !file || !activeAccount
+            loading || !source || !file || !activeAccount
               ? "bg-zinc-800 text-zinc-500 cursor-not-allowed border border-zinc-800"
               : "bg-indigo-600 hover:bg-indigo-500 text-white hover:shadow-indigo-500/10 cursor-pointer"
           }`}
