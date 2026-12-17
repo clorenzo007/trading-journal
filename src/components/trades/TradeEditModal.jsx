@@ -123,7 +123,7 @@ export default function TradeEditModal({ trade, onClose, onSaved }) {
               <input
                 type="datetime-local"
                 value={toLocal(form.entry_date)}
-                onChange={(e) => update("entry_date", new Date(e.target.value))}
+                onChange={(e) => update("entry_date", e.target.value)}
                 className="input"
               />
             </Field>
@@ -132,7 +132,7 @@ export default function TradeEditModal({ trade, onClose, onSaved }) {
               <input
                 type="datetime-local"
                 value={toLocal(form.exit_date)}
-                onChange={(e) => update("exit_date", new Date(e.target.value))}
+                onChange={(e) => update("exit_date", e.target.value)}
                 className="input"
               />
             </Field>
@@ -328,8 +328,11 @@ function Field({ label, children }) {
   );
 }
 
+// Trade dates are stored as "YYYY-MM-DDTHH:mm" in NY time: keep them as text
+// (a Date would be sent as UTC and shift the hour).
 function toLocal(d) {
   if (!d) return "";
+  if (typeof d === "string" && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(d)) return d.slice(0, 16);
   const date = new Date(d);
   const off = date.getTimezoneOffset();
   const local = new Date(date.getTime() - off * 60000);

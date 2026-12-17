@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { getTrades, deleteTrade } from "../api/trades";
 import { useNavigate } from "react-router-dom";
 import { useLanguage } from "../context/LanguageContext";
+import { formatTradeDate } from "../utils/tradeTime";
 import { useAccount } from "../context/AccountContext";
 import ConfirmModal from "../components/ui/ConfirmModal";
 import ExportTradesModal from "../components/export/ExportTradesModal";
@@ -18,7 +19,7 @@ export default function Trades() {
   const [error, setError] = useState(null);
   const [exportOpen, setExportOpen] = useState(false);
   const navigate = useNavigate();
-  const { t: tr } = useLanguage();
+  const { t: tr, locale } = useLanguage();
   const { activeAccount } = useAccount();
 
   useEffect(() => {
@@ -61,7 +62,7 @@ export default function Trades() {
           <thead className="bg-zinc-800 text-zinc-400">
             <tr>
               <th className="p-2 text-left">{tr("Symbol")}</th>
-              <th className="p-2 text-left">{tr("Entry")}</th>
+              <th className="p-2 text-left">{tr("Entry")} (NY)</th>
               <th className="p-2 text-left">{tr("Estrategia")}</th>
               <th className="p-2 text-left">{tr("Outcome")}</th>
               <th className="p-2 text-right">P/L</th>
@@ -77,13 +78,15 @@ export default function Trades() {
                 className="border-t border-zinc-800 hover:bg-zinc-800 cursor-pointer"
               >
                 <td className="p-2">{t.symbol}</td>
-                <td className="p-2">{t.entry_date?.slice(0, 16)}</td>
+                <td className="p-2 whitespace-nowrap">{formatTradeDate(t.entry_date, locale)}</td>
                 <td className="p-2 text-zinc-400">{t.strategy_type || "—"}</td>
                 <td className="p-2">{t.outcome ? tr(t.outcome) : "—"}</td>
                 <td
                   className={`p-2 text-right ${t.profit_loss >= 0 ? "text-emerald-400" : "text-rose-400"}`}
                 >
-                  {t.profit_loss}
+                  {t.profit_loss == null
+                    ? "—"
+                    : `${t.profit_loss < 0 ? "−" : ""}$${Math.abs(t.profit_loss).toLocaleString(locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`}
                 </td>
                 <td className="p-2 text-right">
                   <button

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { useNavigate, useParams, useSearchParams } from "react-router-dom";
 import {
   createTrade,
   getTradeById,
@@ -71,7 +71,12 @@ export default function TradeWizard() {
   const isEdit = Boolean(id);
   const { t } = useLanguage();
 
-  const [step, setStep] = useState(0);
+  // ?step=N opens an existing trade at that step (e.g. from "trades to complete")
+  const [searchParams] = useSearchParams();
+  const [step, setStep] = useState(() => {
+    const n = Number(searchParams.get("step"));
+    return id && Number.isInteger(n) && n >= 0 && n <= 8 ? n : 0;
+  });
   const [trade, setTrade] = useState(() => {
     if (id) return { ...EMPTY_TRADE };
     return { ...EMPTY_TRADE, entry_date: nowLocalDatetime() };
