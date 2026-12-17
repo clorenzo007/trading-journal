@@ -14,10 +14,10 @@ export const toneClass = (v) => (v > 0 ? "app-win" : v < 0 ? "app-loss" : "");
 
 
 export const MARKETS = [
-  { name: "Nueva York", tz: "America/New_York", open: "09:30", close: "16:00" },
-  { name: "Londres", tz: "Europe/London", open: "08:00", close: "16:30" },
-  { name: "Tokio", tz: "Asia/Tokyo", open: "09:00", close: "15:00" },
-  { name: "Sídney", tz: "Australia/Sydney", open: "10:00", close: "16:00" },
+  { name: "New York", tz: "America/New_York", open: "09:30", close: "16:00" },
+  { name: "London", tz: "Europe/London", open: "08:00", close: "16:30" },
+  { name: "Tokyo", tz: "Asia/Tokyo", open: "09:00", close: "15:00" },
+  { name: "Sydney", tz: "Australia/Sydney", open: "10:00", close: "16:00" },
 ];
 
 function wallClock(tz, date) {
