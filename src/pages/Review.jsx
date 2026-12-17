@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { getTradeById, deleteTrade } from "../api/trades";
+import { getReviewTrade } from "../api/review";
+import TradeComments from "../components/trades/TradeComments";
 import FullscreenViewer from "../components/FullscreenViewer";
 import ConfirmModal from "../components/ui/ConfirmModal";
 import TradeModelSummary from "../components/trades/TradeModelSummary";
@@ -23,7 +25,9 @@ function Row({ label, value }) {
  * Accessed by clicking a trade in the list.
  */
 export default function Review() {
-  const { id } = useParams();
+  // /review/:userId/trades/:id = an admin reading another user's trade (read only)
+  const { id, userId } = useParams();
+  const adminView = Boolean(userId);
   const navigate = useNavigate();
   const [trade, setTrade] = useState(null);
   const [viewer, setViewer] = useState(null);
@@ -50,14 +54,14 @@ export default function Review() {
   useEffect(() => {
     async function load() {
       try {
-        const data = await getTradeById(id);
+        const data = adminView ? await getReviewTrade(id) : await getTradeById(id);
         setTrade(data);
       } catch (err) {
         console.error("LOAD TRADE ERROR:", err);
       }
     }
     load();
-  }, [id]);
+  }, [id, adminView]);
 
   if (!trade) return <div className="p-6 text-zinc-400">{t("Loading trade...")}</div>;
 
@@ -120,6 +124,9 @@ export default function Review() {
         ))}
       </div>
 
+      {/* REVIEW COMMENTS */}
+      <TradeComments trade={trade} onChange={setTrade} />
+
       {/* ACTIONS */}
       {deleteError && <div className="text-sm text-rose-400">{deleteError}</div>}
       <div className="flex justify-between gap-3">
@@ -130,6 +137,7 @@ export default function Review() {
           {t("Exit")}
         </button>
 
+        {!adminView && (
         <div className="flex gap-3">
           <button
             onClick={() => setConfirmDelete(true)}
@@ -146,6 +154,7 @@ export default function Review() {
             {t("Edit Trade")}
           </button>
         </div>
+        )}
       </div>
 
       <ConfirmModal

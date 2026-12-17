@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { useNavigate, useParams, useSearchParams } from "react-router-dom";
+import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import {
   createTrade,
   getTradeById,
@@ -271,6 +271,11 @@ export default function TradeWizard() {
         {/* Center/Right: Main Flow */}
         <div className="flex-1 overflow-y-auto px-6 py-10 max-w-3xl mx-auto w-full">
           <ProgressBar step={step + 1} totalSteps={TOTAL_STEPS} />
+          {!isEdit && step === 0 && (
+            <div className="text-right text-sm mb-4">
+              <Link to="/quick-trade" className="text-indigo-400 hover:text-indigo-300">{t("¿Apurado? Carga rápida")} →</Link>
+            </div>
+          )}
 
         {error && (
           <div className="bg-red-900/30 border border-red-800 text-red-300 p-3 rounded mb-4">

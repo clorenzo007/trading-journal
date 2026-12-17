@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { NavLink, Outlet, useNavigate } from "react-router-dom";
-import {
+import { Zap,
   LayoutDashboard, List, HeartPulse, CalendarX, Crosshair, BookOpen, Upload,
   Wallet, Settings, Library, CircleHelp, Plus, LogOut, MoreHorizontal, X,
 } from "lucide-react";
@@ -118,6 +118,9 @@ export default function ProtectedLayout() {
         </NavLink>
         <NavLink to="/new-trade" className="app-btn app-btn-primary">
           <Plus size={16} strokeWidth={2.6} /> {t("Nuevo trade")}
+        </NavLink>
+        <NavLink to="/quick-trade" className="app-btn" style={{ justifyContent: "center", fontSize: 13 }}>
+          <Zap size={14} /> {t("Carga rápida")}
         </NavLink>
         <NavList />
         <div className="app-side-foot">

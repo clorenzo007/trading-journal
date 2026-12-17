@@ -55,6 +55,7 @@ import {
   Globe,
   PlayCircle,
 } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 
 // =============================================================================
 // SECTIONS
@@ -489,6 +490,7 @@ function ItemManager({ section, notify }) {
 // USERS (admin)
 // =============================================================================
 function UserManager({ notify, currentUserId }) {
+  const navigate = useNavigate();
   const { t, locale } = useLanguage();
   const [users, setUsers] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -643,6 +645,9 @@ function UserManager({ notify, currentUserId }) {
 
                 {/* Actions */}
                 <div className="flex gap-1 sm:justify-end border-t border-zinc-800 pt-2 sm:border-0 sm:pt-0">
+                  <IconButton label={t("Ver journal")} onClick={() => navigate(`/review/${u._id}`)}>
+                    <Eye size={15} />
+                  </IconButton>
                   <IconButton
                     label={u.active ? t("Disable") : t("Enable")}
                     disabled={isMe}

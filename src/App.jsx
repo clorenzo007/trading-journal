@@ -8,6 +8,8 @@ import TradeWizard from "./components/wizard/TradeWizard";
 import ProtectedRoute from "./components/ProtectedRoute";
 import ProtectedLayout from "./components/layout/ProtectedLayout";
 import Review from "./pages/Review";
+import UserJournal from "./pages/UserJournal";
+import QuickTrade from "./pages/QuickTrade";
 import ImportTrades from "./pages/ImportTrades";
 import Accounts from "./pages/Accounts";
 import Trades from "./pages/Trades";
@@ -46,9 +48,12 @@ export default function App() {
           <Route path="dashboard" element={<Dashboard />} />
           <Route path="trades" element={<Trades />} /> {/* LISTA */}
           <Route path="trades/:id" element={<Review />} /> {/* VISTA */}
+          <Route path="review/:userId" element={<UserJournal />} /> {/* ADMIN: journal de otro usuario */}
+          <Route path="review/:userId/trades/:id" element={<Review />} />
           <Route path="no-trade-days" element={<NoTradeDays />} />
           <Route path="emotional-analysis" element={<EmotionalAnalysis />} />
           <Route path="new-trade" element={<TradeWizard />} />
+          <Route path="quick-trade" element={<QuickTrade />} />
           <Route path="edit/:id" element={<TradeWizard />} />
           <Route path="entries" element={<Entries />} />
           <Route path="concepts" element={<Concepts />} />
