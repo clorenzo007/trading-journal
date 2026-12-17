@@ -1,3 +1,4 @@
+import { tradeDay } from "./tradeTime";
 import { rMultiple, biasAlignment, EXECUTION_MISTAKES } from "./model";
 import { isFilled } from "./livermore";
 
@@ -80,7 +81,7 @@ function groupBy(trades, field) {
     .sort((a, b) => b.n - a.n);
 }
 
-const dayOf = (d) => new Date(d).toISOString().slice(0, 10);
+const dayOf = (d) => tradeDay(d);
 
 /** Builds the whole emotional report. `t` translates the texts. */
 export function analyzeEmotions(trades, t = (s, v) => (v ? s.replace(/\{(\w+)\}/g, (m, k) => v[k] ?? m) : s)) {

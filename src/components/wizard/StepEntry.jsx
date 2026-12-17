@@ -1,14 +1,11 @@
 import { useEffect } from "react";
 import WizardCard from "./WizardCard";
 import { useLanguage } from "../../context/LanguageContext";
+import { nowNewYork } from "../../utils/tradeTime";
 import { biasAlignment } from "../../utils/model";
 
-// 👉 Fecha y hora LOCAL en formato datetime-local
-function nowLocalDatetime() {
-  const d = new Date();
-  d.setMinutes(d.getMinutes() - d.getTimezoneOffset());
-  return d.toISOString().slice(0, 16);
-}
+// Default date: now in New York time (the app's convention for trade dates)
+const nowLocalDatetime = nowNewYork;
 
 /**
  * Wizard Step: Entry Details.
@@ -69,7 +66,7 @@ export default function StepEntry({
 
         {/* ENTRY DATE */}
         <div>
-          <label className="block text-sm text-zinc-400 mb-1">{t("Entry date")}</label>
+          <label className="block text-sm text-zinc-400 mb-1">{t("Entry date")} (NY)</label>
           <input
             type="datetime-local"
             className="w-full bg-zinc-950 border border-zinc-800 rounded-lg px-3 py-2"

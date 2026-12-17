@@ -1,3 +1,4 @@
+import { tradeDay } from "../../utils/tradeTime";
 import { useMemo, useState } from "react";
 import DayTooltip from "./DayTooltip";
 import { useLanguage } from "../../context/LanguageContext";
@@ -43,10 +44,9 @@ export default function Heatmap({ trades, onSelectDay }) {
     const map = {};
     (trades || []).forEach((t) => {
       if (!t.entry_date) return;
-      const d = new Date(t.entry_date);
-      if (isNaN(d)) return;
-      // Same day convention as the calendar and the trades filter (UTC date)
-      const key = d.toISOString().slice(0, 10);
+      // Same day convention as the calendar: the day of the stored NY date
+      const key = tradeDay(t.entry_date);
+      if (!key) return;
       if (!map[key]) map[key] = { total: 0, count: 0, wins: 0, losses: 0, be: 0 };
       const p = Number(t.profit_loss || 0);
       map[key].total += p;

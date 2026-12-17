@@ -1,14 +1,11 @@
 import { useEffect } from "react";
 import WizardCard from "./WizardCard";
 import { CLOSE_TYPES } from "../../utils/model";
+import { nowNewYork } from "../../utils/tradeTime";
 import { useLanguage } from "../../context/LanguageContext";
 
-// 👉 Fecha y hora LOCAL compatible con datetime-local
-function nowLocalDatetime() {
-  const d = new Date();
-  d.setMinutes(d.getMinutes() - d.getTimezoneOffset());
-  return d.toISOString().slice(0, 16);
-}
+// Default date: now in New York time (the app's convention for trade dates)
+const nowLocalDatetime = nowNewYork;
 
 /**
  * Wizard Step: Exit Details.
@@ -83,7 +80,7 @@ export default function StepExit({
       <div className="space-y-4">
         {/* EXIT DATE */}
         <div>
-          <label className="block text-sm text-zinc-400 mb-1">{t("Exit date")}</label>
+          <label className="block text-sm text-zinc-400 mb-1">{t("Exit date")} (NY)</label>
           <input
             type="datetime-local"
             className="w-full bg-zinc-950 border border-zinc-800 rounded-lg px-3 py-2"
