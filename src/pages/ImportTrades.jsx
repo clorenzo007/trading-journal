@@ -28,6 +28,8 @@ export default function ImportTrades() {
   } = useAccount();
 
   const [source, setSource] = useState("");
+  // Planned risk per trade in USD (TopstepX): used to fill in the stop loss
+  const [riskUsd, setRiskUsd] = useState("");
   const [file, setFile] = useState(null);
   const [loading, setLoading] = useState(false);
   const [progress, setProgress] = useState(0);
@@ -50,6 +52,7 @@ export default function ImportTrades() {
 
     const form = new FormData();
     form.append("source", source);
+    if (source === "topstepx" && Number(riskUsd) > 0) form.append("risk_usd", String(Number(riskUsd)));
     // Times without an offset in the file are read in this zone, then moved to NY time
     form.append("timezone", Intl.DateTimeFormat().resolvedOptions().timeZone || "");
     form.append("file", file);
@@ -147,7 +150,7 @@ export default function ImportTrades() {
           </div>
           {activeAccount && (
             <div className="text-xs text-zinc-400">
-              {t("Balance")}: <span className="font-semibold text-indigo-400">${activeAccount.balance?.toLocaleString(getLocale()) || "0"}</span> {activeAccount.currency || "USD"}
+              {t("Balance")}: <span className="font-semibold text-indigo-400">${Number(activeAccount.initialBalance ?? activeAccount.balance ?? 0).toLocaleString(getLocale())}</span> {activeAccount.currency || "USD"}
             </div>
           )}
         </div>
@@ -178,6 +181,24 @@ export default function ImportTrades() {
             </button>
           ))}
         </div>
+        {source === "topstepx" && (
+          <div className="space-y-1">
+            <label className="block text-sm font-medium text-zinc-300">{t("Riesgo por trade (USD, opcional)")}</label>
+            <input
+              type="number"
+              min="0"
+              step="any"
+              inputMode="decimal"
+              value={riskUsd}
+              onChange={(e) => setRiskUsd(e.target.value)}
+              placeholder="500"
+              className="w-40 bg-zinc-950 border border-zinc-800 rounded-lg px-3 py-2 text-white outline-none focus:border-indigo-500"
+            />
+            <p className="text-xs text-zinc-500">
+              {t("TopstepX no exporta el stop. Si arriesgás siempre lo mismo, con este monto se calcula el stop de cada trade. Si lo dejás vacío, el stop queda para completar.")}
+            </p>
+          </div>
+        )}
         {source === "topstepx" && (
           <p className="text-xs text-zinc-500">
             {t("TopstepX exporta en la hora de tu computadora; al importar se pasa a hora de Nueva York. Los trades que ya cargaste a mano no se duplican.")}

@@ -17,6 +17,8 @@ import {
 import { nyStatusText } from "../components/dashboard/app/helpers";
 
 import { withSession } from "../utils/sessions";
+import IncompleteTradesCard from "../components/dashboard/app/IncompleteTradesCard";
+import { incompleteTrades } from "../utils/incompleteTrades";
 import {
   summaryStats, cumulativeSeries, disciplineStats, sessionStats, dailyTotals, dayKey,
 } from "../utils/dashboardStats";
@@ -85,6 +87,7 @@ export default function Dashboard() {
   const s = useMemo(() => summaryStats(filtered, activeAccount?.initialBalance), [filtered, activeAccount?.initialBalance]);
   const series = useMemo(() => cumulativeSeries(filtered), [filtered]);
   const discipline = useMemo(() => disciplineStats(filtered), [filtered]);
+  const toComplete = useMemo(() => incompleteTrades(filtered), [filtered]);
   const bySession = useMemo(() => sessionStats(trades), [trades]);
   const totals = useMemo(() => dailyTotals(filtered), [filtered]);
   const recent = useMemo(
@@ -136,6 +139,9 @@ export default function Dashboard() {
           <Download size={15} /> {t("Exportar")}
         </button>
       </div>
+
+      {/* TRADES MISSING DATA */}
+      <IncompleteTradesCard items={toComplete} />
 
       {/* STAT CARDS */}
       <StatCards s={s} series={series} />

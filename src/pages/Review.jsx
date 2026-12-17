@@ -5,6 +5,7 @@ import FullscreenViewer from "../components/FullscreenViewer";
 import ConfirmModal from "../components/ui/ConfirmModal";
 import TradeModelSummary from "../components/trades/TradeModelSummary";
 import { useLanguage } from "../context/LanguageContext";
+import { formatTradeDate } from "../utils/tradeTime";
 
 function Row({ label, value }) {
   const { t } = useLanguage();
@@ -29,7 +30,7 @@ export default function Review() {
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [deleting, setDeleting] = useState(false);
   const [deleteError, setDeleteError] = useState(null);
-  const { t } = useLanguage();
+  const { t, locale } = useLanguage();
 
   async function handleDelete() {
     if (deleting) return;
@@ -72,12 +73,12 @@ export default function Review() {
         <Row label="Timeframe de entrada" value={trade.timeframe} />
         <Row label="Etapa" value={trade.stage ? t(trade.stage) : ""} />
         <Row label="Cuentas" value={(trade.copied_accounts || []).join(" · ")} />
-        <Row label="Entry date" value={trade.entry_date} />
+        <Row label="Entry date" value={`${formatTradeDate(trade.entry_date, locale)} (NY)`} />
         <Row label="Entry price" value={trade.entry_price} />
         <Row label="Position size" value={trade.position_size} />
         <Row label="Stop loss" value={trade.stop_loss} />
         <Row label="Risk %" value={trade.risk_percent} />
-        <Row label="Exit date" value={trade.exit_date} />
+        <Row label="Exit date" value={trade.exit_date ? `${formatTradeDate(trade.exit_date, locale)} (NY)` : "—"} />
         <Row label="Exit price" value={trade.exit_price} />
         <Row label="P/L" value={trade.profit_loss} />
         <Row label="Outcome" value={trade.outcome ? t(trade.outcome) : ""} />
