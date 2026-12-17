@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { BookOpen, Globe, PlayCircle, ExternalLink, FileText, Settings2 } from "lucide-react";
 import { useLanguage } from "../context/LanguageContext";
+import { localizeContent } from "../utils/localizedContent";
 import { useAuth } from "../context/AuthContext";
 import { getReferences, REFERENCE_CATEGORIES } from "../api/references";
 
@@ -91,8 +92,9 @@ export default function Reference() {
   );
 }
 
-function BookCard({ item }) {
-  const { t } = useLanguage();
+function BookCard({ item: original }) {
+  const { t, lang } = useLanguage();
+  const item = localizeContent(original, lang);
   return (
     <div className="flex flex-col bg-zinc-900 border border-zinc-800 rounded-xl overflow-hidden">
       <div className="aspect-[2/3] bg-zinc-800/60 flex items-center justify-center">
@@ -128,7 +130,9 @@ function BookCard({ item }) {
   );
 }
 
-function LinkRow({ item }) {
+function LinkRow({ item: original }) {
+  const { lang } = useLanguage();
+  const item = localizeContent(original, lang);
   const href = item.url || item.file?.url;
   const content = (
     <>

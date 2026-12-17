@@ -7,6 +7,12 @@
  */
 export const translations = {
   es: {
+    "Subtitle": "Subtítulo",
+    "Description": "Descripción",
+    "Note": "Nota",
+    "Key points": "Puntos clave",
+    "One per line, in the same order": "Uno por línea, en el mismo orden",
+    "Official English title, if there is one": "Título oficial en inglés, si existe",
     "Invalid import source": "Origen de importación no válido",
     "Unrecognized file format. Supported: TopstepX, FX Replay and MT5 exports.": "No se reconoció el formato del archivo. Se aceptan exportaciones de TopstepX, FX Replay y MT5.",
     "Title is required": "El título es obligatorio",
@@ -405,6 +411,8 @@ export const translations = {
     "There is already a no-trade day for this date": "Ya hay un día sin trade cargado en esa fecha",
   },
   en: {
+    "Versión en inglés": "English version",
+    "se muestra con la app en inglés": "shown when the app is in English",
     "1. ¿De dónde viene el archivo?": "1. Where does the file come from?",
     "2. Archivo de operaciones": "2. Trades file",
     "Elegí el origen del archivo.": "Pick where the file comes from.",

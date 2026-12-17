@@ -1,6 +1,17 @@
 import { useState, useEffect } from "react";
 import { X, Plus, Trash2 } from "lucide-react";
 import { useLanguage } from "../../context/LanguageContext";
+import EnglishVersionFields from "../common/EnglishVersionFields";
+import { englishFormState, englishPayload } from "../../utils/localizedContent";
+
+const EN_FIELDS = ["title", "subtitle", "description", "items", "note"];
+const EN_FORM = [
+  { key: "title", label: "Title" },
+  { key: "subtitle", label: "Subtitle" },
+  { key: "description", label: "Description", multiline: true, rows: 4 },
+  { key: "items", label: "Key points", multiline: true, rows: 5, hint: "One per line, in the same order" },
+  { key: "note", label: "Note", multiline: true },
+];
 
 export default function ConceptFormModal({ isOpen, onClose, onSubmit, initialData }) {
   const [formData, setFormData] = useState({
@@ -12,6 +23,7 @@ export default function ConceptFormModal({ isOpen, onClose, onSubmit, initialDat
   });
 
   const [newItem, setNewItem] = useState("");
+  const [en, setEn] = useState(englishFormState(null, EN_FIELDS));
   const { t } = useLanguage();
 
   /* New State for Images */
@@ -19,6 +31,7 @@ export default function ConceptFormModal({ isOpen, onClose, onSubmit, initialDat
   const [imagePreviews, setImagePreviews] = useState([]);
 
   useEffect(() => {
+    setEn(englishFormState(initialData, EN_FIELDS));
     if (initialData) {
       setFormData({
         title: initialData.title || "",
@@ -72,6 +85,7 @@ export default function ConceptFormModal({ isOpen, onClose, onSubmit, initialDat
     data.append("description", formData.description || "");
     data.append("note", formData.note || "");
     data.append("items", JSON.stringify(formData.items)); 
+    data.append("en", JSON.stringify(englishPayload(en, ["items"])));
     
     if (files.length > 0) {
        files.forEach(file => {
@@ -232,6 +246,8 @@ export default function ConceptFormModal({ isOpen, onClose, onSubmit, initialDat
               placeholder={t("Important note...")}
             />
           </div>
+
+          <EnglishVersionFields key={initialData?._id || "new"} fields={EN_FORM} value={en} onChange={setEn} />
 
           <div className="flex justify-end gap-3 pt-4 border-t border-zinc-800">
             <button
