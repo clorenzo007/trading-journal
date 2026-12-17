@@ -2,9 +2,10 @@ import { useMemo, useState } from "react";
 import DayTooltip from "./DayTooltip";
 import { useLanguage } from "../../context/LanguageContext";
 import MonthPicker from "./MonthPicker";
+import { tradeDay } from "../../utils/tradeTime";
 
 function formatDate(d) {
-  return d.toISOString().slice(0, 10);
+  return tradeDay(d);
 }
 
 function getMonthDays(year, month) {

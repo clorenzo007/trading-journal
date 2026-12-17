@@ -23,6 +23,7 @@ import StepModel from "./StepModel";
 import StepExecutionReview from "./StepExecutionReview";
 import ProgressBar from "./ProgressBar";
 import LivermorePanel from "./LivermorePanel";
+import { nowNewYork } from "../../utils/tradeTime";
 import { useLanguage } from "../../context/LanguageContext";
 
 const EMPTY_TRADE = {
@@ -50,12 +51,8 @@ const EMPTY_TRADE = {
 };
 
 
-// 👉 Fecha y hora LOCAL en formato datetime-local
-function nowLocalDatetime() {
-  const d = new Date();
-  d.setMinutes(d.getMinutes() - d.getTimezoneOffset());
-  return d.toISOString().slice(0, 16);
-}
+// Default date: now in New York time (the app's convention for trade dates)
+const nowLocalDatetime = nowNewYork;
 
 /**
  * Trade Entry/Edit Wizard.

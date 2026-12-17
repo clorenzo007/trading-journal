@@ -1,3 +1,4 @@
+import { tradeDay } from "./tradeTime";
 import { statsR, biasAlignment, rMultiple } from "./model";
 import { evaluateRules, isFilled } from "./livermore";
 
@@ -10,7 +11,7 @@ export function closedTrades(trades) {
 
 /** Same day key the calendar and the day drawer use. */
 export function dayKey(date) {
-  return new Date(date).toISOString().slice(0, 10);
+  return tradeDay(date);
 }
 
 /** Headline numbers for the stat cards. */
