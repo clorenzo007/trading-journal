@@ -54,6 +54,4 @@ export default function LoadingBar() {
   );
 }
 
-// Helper functions to trigger the bar
-export const startLoading = () => window.dispatchEvent(new CustomEvent("loading-start"));
-export const stopLoading = () => window.dispatchEvent(new CustomEvent("loading-end"));
+// To drive the bar from anywhere: window.dispatchEvent(new CustomEvent("loading-start" | "loading-end"))

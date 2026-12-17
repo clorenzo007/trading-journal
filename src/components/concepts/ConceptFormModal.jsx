@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { X, Plus, Trash2 } from "lucide-react";
 import { useLanguage } from "../../context/LanguageContext";
 import EnglishVersionFields from "../common/EnglishVersionFields";
@@ -14,51 +14,28 @@ const EN_FORM = [
 ];
 
 export default function ConceptFormModal({ isOpen, onClose, onSubmit, initialData }) {
-  const [formData, setFormData] = useState({
-    title: "",
-    subtitle: "",
-    description: "",
-    items: [],
-    note: "",
-  });
+  // The page mounts this modal each time it opens (with a key), so the form
+  // starts from initialData without an effect that resets it.
+  const [formData, setFormData] = useState(() => ({
+    title: initialData?.title || "",
+    subtitle: initialData?.subtitle || "",
+    description: initialData?.description || "",
+    items: initialData?.items || [],
+    note: initialData?.note || "",
+  }));
 
   const [newItem, setNewItem] = useState("");
-  const [en, setEn] = useState(englishFormState(null, EN_FIELDS));
+  const [en, setEn] = useState(() => englishFormState(initialData, EN_FIELDS));
   const { t } = useLanguage();
 
   /* New State for Images */
   const [files, setFiles] = useState([]);
-  const [imagePreviews, setImagePreviews] = useState([]);
-
-  useEffect(() => {
-    setEn(englishFormState(initialData, EN_FIELDS));
-    if (initialData) {
-      setFormData({
-        title: initialData.title || "",
-        subtitle: initialData.subtitle || "",
-        description: initialData.description || "",
-        items: initialData.items || [],
-        note: initialData.note || "",
-      });
-      
-      // Combine legacy image and new images array for preview
-      const existingImages = initialData.images?.map(img => img.url) || [];
-      if (existingImages.length === 0 && initialData.image?.url) {
-        existingImages.push(initialData.image.url);
-      }
-      setImagePreviews(existingImages);
-    } else {
-      setFormData({
-        title: "",
-        subtitle: "",
-        description: "",
-        items: [],
-        note: "",
-      });
-      setImagePreviews([]);
-    }
-    setFiles([]);
-  }, [initialData, isOpen]);
+  // Existing images (legacy `image` when there is no `images` array) for preview
+  const [imagePreviews, setImagePreviews] = useState(() => {
+    const existing = initialData?.images?.map((img) => img.url) || [];
+    if (existing.length === 0 && initialData?.image?.url) existing.push(initialData.image.url);
+    return existing;
+  });
 
   const handleImageChange = (e) => {
     const selectedFiles = Array.from(e.target.files);
@@ -247,7 +224,7 @@ export default function ConceptFormModal({ isOpen, onClose, onSubmit, initialDat
             />
           </div>
 
-          <EnglishVersionFields key={initialData?._id || "new"} fields={EN_FORM} value={en} onChange={setEn} />
+          <EnglishVersionFields fields={EN_FORM} value={en} onChange={setEn} />
 
           <div className="flex justify-end gap-3 pt-4 border-t border-zinc-800">
             <button

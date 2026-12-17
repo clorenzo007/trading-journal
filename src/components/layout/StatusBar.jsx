@@ -25,7 +25,7 @@ export default function StatusBar() {
       try {
         const res = await api('/status');
         setDbState(res.dbState || res.readyState || 1); // fallback if not sure
-      } catch (err) {
+      } catch {
         setDbState(0);
       }
     };
