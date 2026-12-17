@@ -11,6 +11,7 @@ import {
 import { Plus, Edit2, Trash2, Save, MoveVertical, Image as ImageIcon, X } from "lucide-react";
 import ConceptFormModal from "../components/concepts/ConceptFormModal";
 import { useLanguage } from "../context/LanguageContext";
+import { localizeContent } from "../utils/localizedContent";
 
 export default function Concepts() {
   const [concepts, setConcepts] = useState([]);
@@ -19,7 +20,7 @@ export default function Concepts() {
   const [editingConcept, setEditingConcept] = useState(null);
 
   const { user } = useAuth();
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
   const isAdmin = user?.role === "admin";
 
   const [selectedImage, setSelectedImage] = useState(null);
@@ -122,7 +123,7 @@ export default function Concepts() {
             </h2>
 
             <nav className="space-y-2 text-sm flex flex-col">
-              {concepts.map((c) => (
+              {concepts.map((raw) => localizeContent(raw, lang)).map((c) => (
                 <a
                   key={c._id}
                   href={`#${toSlug(c.title)}`}
@@ -180,7 +181,7 @@ export default function Concepts() {
               )}
             </div>
           ) : (
-            concepts.map((concept) => (
+            concepts.map((original) => localizeContent(original, lang)).map((concept, ci) => (
               <section 
                 key={concept._id} 
                 id={toSlug(concept.title)} 
@@ -194,7 +195,7 @@ export default function Concepts() {
                   {isAdmin && (
                     <div className="flex gap-2 opacity-100 transition-opacity">
                       <button 
-                        onClick={() => openEditModal(concept)}
+                        onClick={() => openEditModal(concepts[ci])}
                         className="p-1.5 text-zinc-400 hover:text-indigo-400 transition-colors"
                         title={t("Edit")}
                       >
@@ -279,7 +280,7 @@ export default function Concepts() {
                   )}
                   
                    {/* Special Link Case for "Entradas" - keeping legacy link if title matches */}
-                   {concept.title.toLowerCase().includes("entrada") && (
+                   {concepts[ci].title.toLowerCase().includes("entrada") && (
                       <Link
                         to="/entries"
                         className="inline-block mt-4 text-indigo-400 hover:text-indigo-300 font-medium transition-colors"

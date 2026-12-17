@@ -3,6 +3,8 @@ import { Plus, Edit2, Trash2, ArrowUp, ArrowDown, FileText, ExternalLink, ImageI
 import Modal from "../ui/Modal";
 import ConfirmModal from "../ui/ConfirmModal";
 import { useLanguage } from "../../context/LanguageContext";
+import EnglishVersionFields from "../common/EnglishVersionFields";
+import { englishFormState, englishPayload } from "../../utils/localizedContent";
 import {
   getReferences,
   createReference,
@@ -206,6 +208,7 @@ function ReferenceForm({ category, item, onClose, onSaved, notify }) {
     description: item?.description || "",
     url: item?.url || "",
   });
+  const [en, setEn] = useState(englishFormState(item, ["title", "author", "description"]));
   const [cover, setCover] = useState(null);
   const [file, setFile] = useState(null);
   const [removeCover, setRemoveCover] = useState(false);
@@ -235,6 +238,7 @@ function ReferenceForm({ category, item, onClose, onSaved, notify }) {
     const data = new FormData();
     data.append("category", category);
     Object.entries(form).forEach(([k, v]) => data.append(k, v.trim()));
+    data.append("en", JSON.stringify(englishPayload(en)));
     if (cover) data.append("cover", cover);
     if (file) data.append("file", file);
     if (removeCover && !cover) data.append("removeCover", "true");
@@ -278,6 +282,16 @@ function ReferenceForm({ category, item, onClose, onSaved, notify }) {
           <label className={label}>{t("Descripción")}</label>
           <textarea rows={2} className={`${input} resize-y`} value={form.description} onChange={set("description")} />
         </div>
+
+        <EnglishVersionFields
+          fields={[
+            { key: "title", label: "Title", hint: "Official English title, if there is one" },
+            ...(copy.author ? [{ key: "author", label: copy.author }] : []),
+            { key: "description", label: "Description", multiline: true, rows: 2 },
+          ]}
+          value={en}
+          onChange={setEn}
+        />
 
         <div>
           <label className={label}>{t("Link para abrirlo")}</label>

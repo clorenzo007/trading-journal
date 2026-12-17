@@ -7,6 +7,14 @@
  */
 export const translations = {
   es: {
+    "Subtitle": "Subtítulo",
+    "Description": "Descripción",
+    "Note": "Nota",
+    "Key points": "Puntos clave",
+    "One per line, in the same order": "Uno por línea, en el mismo orden",
+    "Official English title, if there is one": "Título oficial en inglés, si existe",
+    "Invalid import source": "Origen de importación no válido",
+    "Unrecognized file format. Supported: TopstepX, FX Replay and MT5 exports.": "No se reconoció el formato del archivo. Se aceptan exportaciones de TopstepX, FX Replay y MT5.",
     "Title is required": "El título es obligatorio",
     "The link must start with http:// or https://": "El link tiene que empezar con http:// o https://",
     "Item not found": "No se encontró el elemento",
@@ -403,6 +411,18 @@ export const translations = {
     "There is already a no-trade day for this date": "Ya hay un día sin trade cargado en esa fecha",
   },
   en: {
+    "Versión en inglés": "English version",
+    "se muestra con la app en inglés": "shown when the app is in English",
+    "1. ¿De dónde viene el archivo?": "1. Where does the file come from?",
+    "2. Archivo de operaciones": "2. Trades file",
+    "Elegí el origen del archivo.": "Pick where the file comes from.",
+    "Pestaña Trades → Export (.csv)": "Trades tab → Export (.csv)",
+    "Exportación de trades (.csv)": "Trades export (.csv)",
+    "Reporte del historial (.xlsx o .csv)": "History report (.xlsx or .csv)",
+    "TopstepX exporta en la hora de tu computadora; al importar se pasa a hora de Nueva York. Los trades que ya cargaste a mano no se duplican.": "TopstepX exports in your computer's time; importing converts it to New York time. Trades you already entered by hand aren't duplicated.",
+    "El archivo no parece una exportación de {expected}: parece de {detected}. Elegí ese origen y volvé a importar.": "The file doesn't look like a {expected} export; it looks like {detected}. Pick that source and import again.",
+    "El archivo no parece una exportación de {expected}.": "The file doesn't look like a {expected} export.",
+    "Error al cambiar de cuenta": "Couldn't switch account",
     // ---- Dashboard (app design), menu and emotional analysis ----
     "«{m}» en {n} trades · resultado {pl}": "“{m}” in {n} trades · result {pl}",
     "Ver menos": "See less",

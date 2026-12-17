@@ -1,3 +1,4 @@
+import { translate } from "./LanguageContext";
 import { createContext, useContext, useEffect, useState } from "react";
 import {
   getAccounts,
@@ -78,7 +79,7 @@ export const AccountProvider = ({ children }) => {
       await refreshAccounts();
     } catch (err) {
       console.error("CHANGE ACCOUNT ERROR:", err);
-      alert("Error al cambiar de cuenta");
+      alert(translate("Error al cambiar de cuenta"));
     }
   };
 

@@ -86,7 +86,15 @@ export default function ImportTrades() {
       try {
         const data = JSON.parse(xhr.responseText);
         if (xhr.status >= 400 || data?.error) {
-          alert(t(typeof data?.error === "string" ? data.error : "Import failed"));
+          if (data?.code === "IMPORT_SOURCE_MISMATCH") {
+            alert(
+              data.vars?.detected
+                ? t("El archivo no parece una exportación de {expected}: parece de {detected}. Elegí ese origen y volvé a importar.", data.vars)
+                : t("El archivo no parece una exportación de {expected}.", data.vars),
+            );
+          } else {
+            alert(t(typeof data?.error === "string" ? data.error : "Import failed"));
+          }
         } else {
           setResult({
             imported: Number(data?.imported) || 0,

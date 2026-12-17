@@ -9,6 +9,14 @@ import {
 } from "../api/setups";
 import FullscreenViewer from "../components/FullscreenViewer";
 import { useLanguage } from "../context/LanguageContext";
+import EnglishVersionFields from "../components/common/EnglishVersionFields";
+import { localizeContent, englishFormState, englishPayload } from "../utils/localizedContent";
+
+const SETUP_EN_FIELDS = ["title", "description"];
+const SETUP_EN_FORM = [
+  { key: "title", label: "Title" },
+  { key: "description", label: "Description", multiline: true, rows: 4 },
+];
 
 /**
  * Entry Setups Management Page.
@@ -194,8 +202,9 @@ function SectionTitle({ children }) {
   );
 }
 
-function SetupCard({ setup, isAdmin, onMove, onEdit, onDelete, onView }) {
-  const { t } = useLanguage();
+function SetupCard({ setup: original, isAdmin, onMove, onEdit, onDelete, onView }) {
+  const { t, lang } = useLanguage();
+  const setup = localizeContent(original, lang);
   return (
     <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-6 space-y-4 hover:border-zinc-700 transition-colors">
       <div className="flex justify-between items-start">
@@ -256,6 +265,7 @@ function ImageBlock({ src, label, onClick }) {
 
 function SetupModal({ initial, onClose, onSaved }) {
   const [form, setForm] = useState(initial);
+  const [en, setEn] = useState(englishFormState(initial, SETUP_EN_FIELDS));
   const [loading, setLoading] = useState(false);
   const isEdit = Boolean(initial._id);
   const { t } = useLanguage();
@@ -265,11 +275,12 @@ function SetupModal({ initial, onClose, onSaved }) {
     try {
       setLoading(true);
       
-      let payload = form;
+      let payload = { ...form, en: englishPayload(en) };
       if (form.localTheory || form.localExample) {
         const formData = new FormData();
+        formData.append("en", JSON.stringify(englishPayload(en)));
         Object.keys(form).forEach(key => {
-          if (key.startsWith('local')) return;
+          if (key.startsWith('local') || key === "en") return;
           formData.append(key, form[key]);
         });
         if (form.localTheory) formData.append('theoryImage', form.localTheory);
@@ -350,6 +361,8 @@ function SetupModal({ initial, onClose, onSaved }) {
             placeholder={t("Breve explicación del setup...")}
           />
         </div>
+
+        <EnglishVersionFields fields={SETUP_EN_FORM} value={en} onChange={setEn} />
 
         <div className="grid grid-cols-2 gap-4 pt-2">
             <div className="space-y-2 text-center">
