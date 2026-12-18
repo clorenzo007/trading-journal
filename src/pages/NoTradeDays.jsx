@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import FullscreenViewer from "../components/FullscreenViewer";
 import { useAccount } from "../context/AccountContext";
 import { useLanguage } from "../context/LanguageContext";
 import {
@@ -6,6 +7,8 @@ import {
   createNoTradeDay,
   updateNoTradeDay,
   deleteNoTradeDay,
+  uploadNoTradeDayImages,
+  deleteNoTradeDayImage,
 } from "../api/noTradeDays";
 import {
   MODEL_CHECKLIST,
@@ -33,7 +36,10 @@ const EMPTY = {
   confluences: [],
   bias_played_out: "",
   notes: "",
+  images: [],
 };
+
+const MAX_IMAGES = 10;
 
 const labelOf = (list, key) => list.find((x) => x.key === key)?.label || key || "—";
 
@@ -53,6 +59,14 @@ export default function NoTradeDays() {
   const [form, setForm] = useState(EMPTY);
   const [editingId, setEditingId] = useState(null);
   const [saving, setSaving] = useState(false);
+  // Screenshots chosen but not uploaded yet (uploaded after the day is saved)
+  const [pending, setPending] = useState([]);
+  const [dragOver, setDragOver] = useState(false);
+  const [viewer, setViewer] = useState(null);
+  const fileRef = useRef(null);
+
+  // Free the local previews when the pending list changes or the page closes
+  useEffect(() => () => pending.forEach((p) => URL.revokeObjectURL(p.preview)), [pending]);
 
   useEffect(() => {
     if (!activeAccount?._id) return;
@@ -70,7 +84,42 @@ export default function NoTradeDays() {
         : [...form.confluences, key],
     });
 
+  const addFiles = (fileList) => {
+    const imgs = Array.from(fileList || []).filter((f) => f.type.startsWith("image/"));
+    if (imgs.length === 0) return;
+    const room = MAX_IMAGES - (form.images?.length || 0) - pending.length;
+    if (room <= 0) {
+      alert(t("Máximo {n} imágenes por día.", { n: MAX_IMAGES }));
+      return;
+    }
+    const next = imgs.slice(0, room).map((file) => ({ file, preview: URL.createObjectURL(file) }));
+    setPending((prev) => [...prev, ...next]);
+  };
+
+  const removePending = (i) => setPending((prev) => prev.filter((_, idx) => idx !== i));
+
+  // Ctrl+V of a screenshot anywhere in the form
+  const onPaste = (e) => {
+    const files = Array.from(e.clipboardData?.files || []).filter((f) => f.type.startsWith("image/"));
+    if (files.length) {
+      e.preventDefault();
+      addFiles(files);
+    }
+  };
+
+  const removeSaved = async (img) => {
+    if (!editingId || !confirm(t("¿Eliminar esta imagen?"))) return;
+    try {
+      const updated = await deleteNoTradeDayImage(editingId, img.public_id);
+      setDays((prev) => prev.map((d) => (d._id === updated._id ? updated : d)));
+      set({ images: updated.images || [] });
+    } catch {
+      alert(t("Error eliminando la imagen"));
+    }
+  };
+
   const reset = () => {
+    setPending([]);
     setEditingId(null);
     setForm({ ...EMPTY, date: today() });
   };
@@ -87,7 +136,9 @@ export default function NoTradeDays() {
       bias_played_out: d.bias_played_out || "",
       notes: d.notes || "",
       confluences: d.confluences || [],
+      images: d.images || [],
     });
+    setPending([]);
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
@@ -109,12 +160,30 @@ export default function NoTradeDays() {
     };
     try {
       setSaving(true);
+      let saved;
       if (editingId) {
-        const updated = await updateNoTradeDay(editingId, payload);
-        setDays((prev) => prev.map((d) => (d._id === updated._id ? updated : d)));
+        saved = await updateNoTradeDay(editingId, payload);
+        setDays((prev) => prev.map((d) => (d._id === saved._id ? saved : d)));
       } else {
-        const created = await createNoTradeDay(payload);
-        setDays((prev) => [created, ...prev].sort((a, b) => b.date.localeCompare(a.date)));
+        saved = await createNoTradeDay(payload);
+        setDays((prev) => [saved, ...prev].sort((a, b) => b.date.localeCompare(a.date)));
+      }
+
+      // Screenshots are optional: the day is already saved, upload them after
+      if (pending.length > 0) {
+        try {
+          const withImages = await uploadNoTradeDayImages(
+            saved._id,
+            pending.map((p) => p.file),
+          );
+          setDays((prev) => prev.map((d) => (d._id === withImages._id ? withImages : d)));
+        } catch (err) {
+          alert(
+            t("El día se guardó, pero no se pudieron subir las imágenes: {msg}", {
+              msg: t(err.message || ""),
+            }),
+          );
+        }
       }
       reset();
     } catch (err) {
@@ -190,7 +259,10 @@ export default function NoTradeDays() {
       )}
 
       {/* FORM */}
-      <div className="card bg-zinc-900 border-zinc-800 rounded-3 p-4 mb-5 shadow-sm">
+      <div
+        className="card bg-zinc-900 border-zinc-800 rounded-3 p-4 mb-5 shadow-sm"
+        onPaste={onPaste}
+      >
         <div className="text-secondary small mb-3 uppercase tracking-wider font-semibold">
           {editingId ? t("Editar día sin trade") : t("Nuevo día sin trade")}
         </div>
@@ -338,6 +410,70 @@ export default function NoTradeDays() {
               />
             </Field>
           </div>
+
+          <div className="col-12">
+            <Field label="Screenshots (opcional)">
+              <div
+                onDragOver={(e) => {
+                  e.preventDefault();
+                  setDragOver(true);
+                }}
+                onDragLeave={() => setDragOver(false)}
+                onDrop={(e) => {
+                  e.preventDefault();
+                  setDragOver(false);
+                  addFiles(e.dataTransfer.files);
+                }}
+                onClick={() => fileRef.current?.click()}
+                role="button"
+                className={`border-2 border-dashed rounded-lg p-3 text-center text-sm cursor-pointer ${
+                  dragOver
+                    ? "border-indigo-500 bg-indigo-500/10 text-white"
+                    : "border-zinc-700 text-zinc-400 hover:bg-zinc-950"
+                }`}
+              >
+                {t("Arrastrá imágenes, pegalas con Ctrl+V o hacé clic para elegirlas")}
+              </div>
+              <input
+                ref={fileRef}
+                type="file"
+                accept="image/*"
+                multiple
+                className="d-none"
+                onChange={(e) => {
+                  addFiles(e.target.files);
+                  e.target.value = "";
+                }}
+              />
+
+              {(form.images?.length > 0 || pending.length > 0) && (
+                <div className="d-flex flex-wrap gap-2 mt-2">
+                  {(form.images || []).map((img) => (
+                    <Thumb
+                      key={img.public_id}
+                      src={img.url}
+                      onOpen={() => setViewer(img.url)}
+                      onRemove={() => removeSaved(img)}
+                    />
+                  ))}
+                  {pending.map((p, i) => (
+                    <Thumb
+                      key={p.preview}
+                      src={p.preview}
+                      pending
+                      onOpen={() => setViewer(p.preview)}
+                      onRemove={() => removePending(i)}
+                    />
+                  ))}
+                </div>
+              )}
+              {pending.length > 0 && (
+                <div className="text-zinc-500 text-xs mt-1">
+                  {t("Las imágenes nuevas se suben al guardar.")}
+                </div>
+              )}
+            </Field>
+          </div>
         </div>
 
         <div className="d-flex gap-2 justify-content-end mt-3">
@@ -368,6 +504,7 @@ export default function NoTradeDays() {
                   <th className="p-2 text-left">{t("Motivo")}</th>
                   <th className="p-2 text-left">{t("¿Se cumplió?")}</th>
                   <th className="p-2 text-left">{t("Notas")}</th>
+                  <th className="p-2 text-left">{t("Imágenes")}</th>
                   <th className="p-2"></th>
                 </tr>
               </thead>
@@ -388,6 +525,24 @@ export default function NoTradeDays() {
                     </td>
                     <td className="p-2 text-zinc-300" style={{ whiteSpace: "pre-wrap", maxWidth: 360 }}>
                       {d.notes || "—"}
+                    </td>
+                    <td className="p-2">
+                      {d.images?.length > 0 ? (
+                        <div className="d-flex flex-wrap gap-1" style={{ maxWidth: 140 }}>
+                          {d.images.map((img) => (
+                            <img
+                              key={img.public_id}
+                              src={img.url}
+                              alt=""
+                              onClick={() => setViewer(img.url)}
+                              className="rounded border border-zinc-700 cursor-pointer"
+                              style={{ width: 40, height: 40, objectFit: "cover" }}
+                            />
+                          ))}
+                        </div>
+                      ) : (
+                        "—"
+                      )}
                     </td>
                     <td className="p-2 text-nowrap text-end">
                       <button
@@ -410,6 +565,32 @@ export default function NoTradeDays() {
           </div>
         </div>
       )}
+
+      {viewer && <FullscreenViewer src={viewer} onClose={() => setViewer(null)} />}
+    </div>
+  );
+}
+
+function Thumb({ src, pending, onOpen, onRemove }) {
+  const { t } = useLanguage();
+  return (
+    <div className="position-relative">
+      <img
+        src={src}
+        alt=""
+        onClick={onOpen}
+        className={`rounded border cursor-pointer ${pending ? "border-indigo-500" : "border-zinc-700"}`}
+        style={{ width: 96, height: 64, objectFit: "cover" }}
+      />
+      <button
+        type="button"
+        onClick={onRemove}
+        title={t("Quitar")}
+        className="position-absolute top-0 end-0 m-1 rounded-circle bg-black/70 text-white border-0 d-flex align-items-center justify-content-center"
+        style={{ width: 20, height: 20, fontSize: 12, lineHeight: 1 }}
+      >
+        ✕
+      </button>
     </div>
   );
 }

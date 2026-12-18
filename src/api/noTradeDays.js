@@ -25,3 +25,16 @@ export function updateNoTradeDay(id, data) {
 export function deleteNoTradeDay(id) {
   return api(`/no-trade-days/${id}`, { method: "DELETE" });
 }
+
+// Screenshots (optional)
+export function uploadNoTradeDayImages(id, files) {
+  const fd = new FormData();
+  files.forEach((f) => fd.append("images", f));
+  return api(`/no-trade-days/${id}/images`, { method: "POST", body: fd });
+}
+
+export function deleteNoTradeDayImage(id, publicId) {
+  return api(`/no-trade-days/${id}/images?public_id=${encodeURIComponent(publicId)}`, {
+    method: "DELETE",
+  });
+}
