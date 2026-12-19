@@ -1,6 +1,7 @@
 import { Routes, Route, Navigate } from "react-router-dom";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
+import ForgotPassword from "./pages/ForgotPassword";
 import Dashboard from "./pages/Dashboard";
 import Entries from "./pages/Entries";
 import Concepts from "./pages/Concepts";
@@ -26,7 +27,7 @@ import { useLanguage } from "./context/LanguageContext";
  * Defines the main routing structure using React Router.
  * 
  * Routes:
- * - Public: Login, Register.
+ * - Public: Login, Register, ForgotPassword.
  * - Protected: Dashboard, Trades, Wizard, Concepts, Admin, etc.
  * - Catch-all: 404.
  */
@@ -38,6 +39,7 @@ export default function App() {
       {/* Públicas */}
       <Route path="/login" element={<Login />} />
       <Route path="/register" element={<Register />} />
+      <Route path="/forgot-password" element={<ForgotPassword />} />
 
       {/* Raíz */}
       <Route path="/" element={<Navigate to="/dashboard" replace />} />

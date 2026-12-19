@@ -7,6 +7,10 @@
  */
 export const translations = {
   es: {
+    "Email is required": "Ingresá tu email",
+    "Email, code and new password are required": "Ingresá email, código y contraseña nueva",
+    "Could not send email, try again later": "No pudimos enviar el email, probá de nuevo más tarde",
+    "Could not reset password": "No se pudo cambiar la contraseña",
     "Comment is required": "Escribí un comentario",
     "No images uploaded": "No se subió ninguna imagen",
     "Failed to upload images": "No se pudieron subir las imágenes",
@@ -421,6 +425,19 @@ export const translations = {
     "There is already a no-trade day for this date": "Ya hay un día sin trade cargado en esa fecha",
   },
   en: {
+    "Mostrar contraseña": "Show password",
+    "Ocultar contraseña": "Hide password",
+    "¿Olvidaste tu contraseña?": "Forgot your password?",
+    "Recuperar contraseña": "Reset password",
+    "Ingresá tu email y te mandamos un código para crear una contraseña nueva.": "Enter your email and we'll send you a code to create a new password.",
+    "Enviar código": "Send code",
+    "Volver al login": "Back to login",
+    "Nueva contraseña": "New password",
+    "Si existe una cuenta con": "If an account exists for",
+    ", te llegó un código de 6 dígitos. Vence en 15 minutos.": ", a 6-digit code is on its way. It expires in 15 minutes.",
+    "Repetí la contraseña": "Repeat the password",
+    "Las contraseñas no coinciden": "Passwords don't match",
+    "Cambiar contraseña": "Change password",
     "Cargando...": "Loading...",
     "Carga rápida": "Quick entry",
     "¿Apurado? Carga rápida": "In a hurry? Quick entry",

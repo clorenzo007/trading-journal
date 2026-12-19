@@ -1,11 +1,12 @@
 import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
-import { Mail, Lock, LogIn } from "lucide-react";
+import { Mail, LogIn } from "lucide-react";
 import { login as loginApi } from "../api/auth";
 import { useAuth } from "../context/AuthContext";
 import { useLanguage } from "../context/LanguageContext";
 import AuthLayout from "../components/layout/AuthLayout";
 import VerifyCodeForm from "../components/auth/VerifyCodeForm";
+import PasswordInput from "../components/auth/PasswordInput";
 
 /**
  * Login Page.
@@ -81,15 +82,19 @@ export default function Login() {
             />
           </div>
 
-          <div className="relative">
-            <Lock size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-zinc-500" />
-            <input
-              type="password"
-              className="w-full bg-zinc-800 border border-zinc-700 rounded-lg pl-9 pr-3 py-2.5 text-sm outline-none focus:ring-1 focus:ring-indigo-500 focus:border-indigo-500 transition-colors"
-              placeholder={t("Password")}
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-            />
+          <PasswordInput
+            autoComplete="current-password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+          />
+          <div className="flex justify-end">
+            <Link
+              to="/forgot-password"
+              state={{ email }}
+              className="text-xs text-zinc-400 hover:text-indigo-300 transition-colors"
+            >
+              {t("¿Olvidaste tu contraseña?")}
+            </Link>
           </div>
         </div>
 

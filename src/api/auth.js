@@ -90,3 +90,41 @@ export async function resendCode(email) {
 
   return data;
 }
+
+// =======================
+// FORGOT PASSWORD (sends a 6-digit code by email)
+// =======================
+export async function forgotPassword(email) {
+  const res = await fetch(`${API_URL}/auth/forgot-password`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ email }),
+  });
+
+  const data = await res.json();
+
+  if (!res.ok) {
+    throw new Error(data.error || "Could not send email, try again later");
+  }
+
+  return data;
+}
+
+// =======================
+// RESET PASSWORD (code + new password, returns token and user)
+// =======================
+export async function resetPassword(email, code, password) {
+  const res = await fetch(`${API_URL}/auth/reset-password`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ email, code, password }),
+  });
+
+  const data = await res.json();
+
+  if (!res.ok) {
+    throw new Error(data.error || "Could not reset password");
+  }
+
+  return data;
+}
