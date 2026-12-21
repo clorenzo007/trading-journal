@@ -7,6 +7,7 @@
  */
 export const translations = {
   es: {
+    "Paste a screenshot with Ctrl+V: it goes to the box under the mouse, or to the first empty one.": "Pegá un screenshot con Ctrl+V: va al recuadro que tengas bajo el mouse, o al primero vacío.",
     "Email is required": "Ingresá tu email",
     "Email, code and new password are required": "Ingresá email, código y contraseña nueva",
     "Could not send email, try again later": "No pudimos enviar el email, probá de nuevo más tarde",
@@ -1068,6 +1069,7 @@ export const translations = {
     "Error subiendo imagen": "Error uploading image",
     "Subiendo…": "Uploading…",
     "Elegí una imagen": "Choose an image",
+    "Arrastrala, pegala con Ctrl+V o hacé clic": "Drag it here, paste it with Ctrl+V or click",
     "Calma": "Calm",
     "Ansiedad": "Anxiety",
     "Miedo": "Fear",
