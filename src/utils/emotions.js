@@ -1,5 +1,8 @@
 import { tradeDay } from "./tradeTime";
 import { rMultiple, biasAlignment, EXECUTION_MISTAKES } from "./model";
+
+const mistakeLabel = (list, key) =>
+  list.find((m) => m.key === key)?.label || EXECUTION_MISTAKES.find((m) => m.key === key)?.label || key;
 import { isFilled } from "./livermore";
 
 /**
@@ -84,7 +87,15 @@ function groupBy(trades, field) {
 const dayOf = (d) => tradeDay(d);
 
 /** Builds the whole emotional report. `t` translates the texts. */
-export function analyzeEmotions(trades, t = (s, v) => (v ? s.replace(/\{(\w+)\}/g, (m, k) => v[k] ?? m) : s)) {
+/**
+ * @param mistakesList the user's execution mistakes ([{ key, label }], see hooks/useExecutionMistakes);
+ *   defaults to the built-in list.
+ */
+export function analyzeEmotions(
+  trades,
+  t = (s, v) => (v ? s.replace(/\{(\w+)\}/g, (m, k) => v[k] ?? m) : s),
+  mistakesList = EXECUTION_MISTAKES,
+) {
   const all = trades.filter((tr) => tr.entry_date).sort((a, b) => new Date(a.entry_date) - new Date(b.entry_date));
   const base = groupStats(all);
   const n = all.length;
@@ -117,7 +128,9 @@ export function analyzeEmotions(trades, t = (s, v) => (v ? s.replace(/\{(\w+)\}/
     no: groupStats(reviewed.filter((tr) => !tr.review.followedPlan)),
   };
 
-  const mistakes = EXECUTION_MISTAKES.map((m) => {
+  const mistakeKeys = [...new Set([...mistakesList.map((m) => m.key), ...all.flatMap((tr) => tr.review?.mistakes || [])])];
+  const mistakes = mistakeKeys.map((key) => {
+    const m = { key, label: mistakeLabel(mistakesList, key) };
     const list = all.filter((tr) => (tr.review?.mistakes || []).includes(m.key));
     return { key: m.key, label: m.label, emotion: EMOTIONAL_MISTAKES[m.key] || null, ...groupStats(list) };
   }).filter((m) => m.n > 0);

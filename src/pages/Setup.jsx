@@ -25,6 +25,7 @@ import { useLanguage } from "../context/LanguageContext";
 import Modal from "../components/ui/Modal";
 import ConfirmModal from "../components/ui/ConfirmModal";
 import ReferenceManager from "../components/setup/ReferenceManager";
+import { refreshExecutionMistakes } from "../hooks/useExecutionMistakes";
 import {
   Shield,
   Key,
@@ -112,6 +113,15 @@ const SECTIONS = [
     icon: LogOut,
     kind: "value",
   },
+  {
+    id: "execution_mistake",
+    group: "Review",
+    label: "Execution mistakes",
+    hint: "The mistakes you can mark in the execution review of a trade. Renaming one updates it on every trade.",
+    icon: AlertTriangle,
+    kind: "value",
+    afterChange: refreshExecutionMistakes,
+  },
 ];
 
 const USERS_SECTION = {
@@ -152,11 +162,16 @@ const REFERENCE_SECTIONS = [
 
 function listApiFor(section) {
   if (section.api) return section.api;
+  const after = (fn) => async (...args) => {
+    const res = await fn(...args);
+    section.afterChange?.();
+    return res;
+  };
   return {
     list: () => getListItems(section.id),
-    create: (v) => createListItem({ type: section.id, value: v }),
-    update: updateListItem,
-    remove: deleteListItem,
+    create: after((v) => createListItem({ type: section.id, value: v })),
+    update: after(updateListItem),
+    remove: after(deleteListItem),
   };
 }
 

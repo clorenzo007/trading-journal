@@ -240,14 +240,14 @@ export default function TradeWizard() {
 
   if (loading) {
     return (
-      <div className="fixed inset-0 flex items-center justify-center text-zinc-400">
+      <div className="app-fullpage flex items-center justify-center text-zinc-400">
         {t("Loading trade...")}
       </div>
     );
   }
 
   return (
-    <div className="fixed inset-0 bg-black text-zinc-100 flex flex-col">
+    <div className="app-fullpage bg-black text-zinc-100 flex flex-col">
       {/* HEADER */}
       <div className="border-b border-zinc-800 px-6 py-4 flex justify-between">
         <div className="font-semibold">

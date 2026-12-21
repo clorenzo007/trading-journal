@@ -1,7 +1,7 @@
 import { useLanguage } from "../../context/LanguageContext";
+import useExecutionMistakes, { mistakeLabel } from "../../hooks/useExecutionMistakes";
 import {
   MODEL_CHECKLIST,
-  EXECUTION_MISTAKES,
   biasAlignment,
   rMultiple,
   hasExecutionReview,
@@ -23,6 +23,7 @@ const labelOf = (list, key) => list.find((x) => x.key === key)?.label || key;
  * Used in the trade overview and in the wizard confirmation step.
  */
 export default function TradeModelSummary({ trade }) {
+  const mistakesList = useExecutionMistakes();
   const { t } = useLanguage();
   const align = biasAlignment(trade);
   const r = rMultiple(trade);
@@ -51,7 +52,7 @@ export default function TradeModelSummary({ trade }) {
       {hasExecutionReview(trade) && (
         <>
           <Row label={t("Errores de ejecución")}
-            value={[...(review.mistakes || []).map((k) => t(labelOf(EXECUTION_MISTAKES, k))), review.ruleBroken]
+            value={[...(review.mistakes || []).map((k) => t(mistakeLabel(mistakesList, k))), review.ruleBroken]
               .filter(Boolean).join("\n")} />
           <Row label={t("Calidad de ejecución (1 a 5)")} value={review.score ? String(review.score) : ""} />
           <Row label={t("¿Volverías a tomar este trade?")} value={yesNo(review.wouldRepeat)} />

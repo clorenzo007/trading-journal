@@ -1,6 +1,6 @@
 import WizardCard from "./WizardCard";
 import { useLanguage } from "../../context/LanguageContext";
-import { EXECUTION_MISTAKES } from "../../utils/model";
+import useExecutionMistakes, { mistakeLabel } from "../../hooks/useExecutionMistakes";
 
 /**
  * Wizard Step: Execution review.
@@ -12,6 +12,12 @@ export default function StepExecutionReview({ trade, setTrade, onNext, onBack })
   const { t } = useLanguage();
   const review = trade.review || {};
   const mistakes = review.mistakes || [];
+  const list = useExecutionMistakes();
+  // Mistakes already marked on this trade that were later deleted from Setup still show, so they can be unmarked.
+  const options = [
+    ...list,
+    ...mistakes.filter((k) => !list.some((m) => m.key === k)).map((k) => ({ key: k, label: mistakeLabel(list, k) })),
+  ];
 
   const setReview = (patch) => {
     const next = { ...review, ...patch };
@@ -66,7 +72,7 @@ export default function StepExecutionReview({ trade, setTrade, onNext, onBack })
             {t("Errores de ejecución")}
           </label>
           <div className="flex flex-wrap gap-2">
-            {EXECUTION_MISTAKES.map((m) => {
+            {options.map((m) => {
               const on = mistakes.includes(m.key);
               return (
                 <button

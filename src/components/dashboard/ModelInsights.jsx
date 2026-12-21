@@ -1,8 +1,8 @@
 import { useMemo } from "react";
 import { useLanguage } from "../../context/LanguageContext";
+import useExecutionMistakes, { mistakeLabel } from "../../hooks/useExecutionMistakes";
 import {
   MODEL_CHECKLIST,
-  EXECUTION_MISTAKES,
   biasAlignment,
   statsR,
   rMultiple,
@@ -70,15 +70,18 @@ function Section({ title, hint, rows }) {
  */
 export default function ModelInsights({ trades }) {
   const { t } = useLanguage();
+  const mistakesList = useExecutionMistakes();
 
   const data = useMemo(() => {
     const list = (Array.isArray(trades) ? trades : []).filter((tr) => rMultiple(tr) !== null);
     const withChecklist = list.filter((tr) => (tr.confluences || []).length > 0);
     const align = (a) => list.filter((tr) => biasAlignment(tr) === a);
 
-    const mistakes = EXECUTION_MISTAKES.map((m) => [
-      t(m.label),
-      list.filter((tr) => (tr.review?.mistakes || []).includes(m.key)),
+    // Every key marked on some trade, in the order of the user's list (deleted ones at the end).
+    const keys = [...new Set([...mistakesList.map((m) => m.key), ...list.flatMap((tr) => tr.review?.mistakes || [])])];
+    const mistakes = keys.map((k) => [
+      t(mistakeLabel(mistakesList, k)),
+      list.filter((tr) => (tr.review?.mistakes || []).includes(k)),
     ])
       .filter(([, l]) => l.length > 0)
       .sort((a, b) => statsR(a[1]).totalR - statsR(b[1]).totalR);
@@ -108,7 +111,7 @@ export default function ModelInsights({ trades }) {
       ],
       mistakes,
     };
-  }, [trades, t]);
+  }, [trades, t, mistakesList]);
 
   return (
     <div className="bg-zinc-900 border border-zinc-800 rounded-xl p-4 h-full">
