@@ -352,6 +352,8 @@ export const translations = {
     "Stop loss is required.": "El stop loss es obligatorio.",
     "Stop loss must be a number greater than 0.": "El stop loss debe ser un número mayor a 0.",
     "Strategies": "Estrategias",
+    "Execution mistakes": "Errores de ejecución",
+    "The mistakes you can mark in the execution review of a trade. Renaming one updates it on every trade.": "Los errores que podés marcar en la revisión de ejecución de un trade. Si renombrás uno, se actualiza en todos los trades.",
     "Strategy": "Estrategia",
     "Strategy is required.": "La estrategia es obligatoria.",
     "Subtitle (Optional)": "Subtítulo (opcional)",

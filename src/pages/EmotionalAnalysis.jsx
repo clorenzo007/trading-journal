@@ -5,6 +5,7 @@ import { getTrades } from "../api/trades";
 import { useAccount } from "../context/AccountContext";
 import { useLanguage } from "../context/LanguageContext";
 import { analyzeEmotions } from "../utils/emotions";
+import useExecutionMistakes from "../hooks/useExecutionMistakes";
 import { toneClass, useMoney } from "../components/dashboard/app/helpers";
 
 const PERIODS = [
@@ -172,7 +173,8 @@ export default function EmotionalAnalysis() {
     return trades.filter((tr) => tr.entry_date && new Date(tr.entry_date).getTime() >= from);
   }, [trades, period, now]);
 
-  const report = useMemo(() => analyzeEmotions(inPeriod, t), [inPeriod, t]);
+  const mistakesList = useExecutionMistakes();
+  const report = useMemo(() => analyzeEmotions(inPeriod, t, mistakesList), [inPeriod, t, mistakesList]);
 
   if (accountLoading || loading) return <div className="app-muted" style={{ padding: 24 }}>{t("Cargando análisis…")}</div>;
 
