@@ -176,10 +176,13 @@ html[data-theme="light"] {
 /* ---------- Lessons (welcome screen, Concepts) and monthly review ---------- */
 .app-lessons { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 16px; }
 .app-lesson { padding: 24px; scroll-margin-top: calc(var(--app-ribbon-h) + 70px); }
-.app-lesson h2 { display: flex; align-items: center; gap: 10px; margin: 0 0 16px; font-size: 20px; font-weight: 800; color: var(--app-text); }
-.app-lesson h2 svg { color: var(--app-accent); flex: none; }
-.app-lesson ol { margin: 0; padding-left: 22px; list-style: decimal; display: flex; flex-direction: column; gap: 12px; font-size: 16px; line-height: 1.5; color: var(--app-soft); }
-.app-lesson li::marker { color: var(--app-accent); font-weight: 800; }
+.app-lesson h2 { display: flex; align-items: center; gap: 10px; margin: 0 0 18px; font-size: 26px; font-weight: 800; color: var(--app-text); }
+.app-lesson-reglas { --lesson-color: var(--app-warn); }
+.app-lesson-mentalidad { --lesson-color: var(--app-accent); }
+.app-lesson h2 svg { color: var(--lesson-color); flex: none; }
+.app-lesson ol { margin: 0; padding-left: 28px; list-style: decimal; display: flex; flex-direction: column; gap: 14px; font-size: 20px; line-height: 1.45; font-weight: 600; color: var(--app-text); }
+.app-lesson li::marker { color: var(--lesson-color); font-weight: 800; }
+.app-lesson li.key { color: var(--lesson-color); font-weight: 800; }
 .app-welcome-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 .app-monthly { scroll-margin-top: calc(var(--app-ribbon-h) + 70px); }
 .app-monthly form { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 16px; }
@@ -267,7 +270,8 @@ html[data-theme="light"] {
   }
   .app-main { padding: 14px 14px 110px; gap: 14px; }
   .app-lesson { padding: 18px 16px; }
-  .app-lesson ol { font-size: 15px; gap: 9px; }
+  .app-lesson h2 { font-size: 23px; }
+  .app-lesson ol { font-size: 18px; gap: 11px; }
   .app-welcome-actions .app-btn-primary { flex: 1 0 100%; }
   .app-statusbar { display: none !important; }
   .app-head h1 { font-size: 21px; }

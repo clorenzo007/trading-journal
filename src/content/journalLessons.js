@@ -1,11 +1,13 @@
 /**
  * Lessons shown on the welcome screen (before the Dashboard) and in Concepts.
  * Same shape as a concept: Spanish text in the main fields, English in `en`.
+ * `highlight`: positions (from 0) of the items shown in color.
  */
 export const LESSON_CARDS = [
   {
     id: "reglas",
     title: "Reglas no negociables",
+    highlight: [0, 3],
     items: [
       "El stop no se mueve ni se cancela.",
       "Respeto mi riesgo por trade, aunque el setup parezca seguro.",
@@ -29,6 +31,7 @@ export const LESSON_CARDS = [
   {
     id: "mentalidad",
     title: "Mentalidad",
+    highlight: [1, 2],
     items: [
       "Un trade suelto es casi azar: mi nivel se ve en cientos.",
       "Una pérdida es un costo del negocio, no algo personal.",
