@@ -5,6 +5,7 @@ import { getTrades } from "../api/trades";
 import { useAccount } from "../context/AccountContext";
 import { useLanguage } from "../context/LanguageContext";
 import { analyzeEmotions } from "../utils/emotions";
+import MonthlyReviewCard from "../components/lessons/MonthlyReviewCard";
 import useExecutionMistakes from "../hooks/useExecutionMistakes";
 import { toneClass, useMoney } from "../components/dashboard/app/helpers";
 
@@ -366,6 +367,8 @@ export default function EmotionalAnalysis() {
           </p>
         </>
       )}
+
+      <MonthlyReviewCard />
     </div>
   );
 }

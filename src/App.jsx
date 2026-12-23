@@ -19,6 +19,7 @@ import Help from "./pages/Help";
 import Reference from "./pages/Reference";
 import NoTradeDays from "./pages/NoTradeDays";
 import EmotionalAnalysis from "./pages/EmotionalAnalysis";
+import WelcomeGate from "./components/lessons/WelcomeGate";
 import StatusBar from "./components/layout/StatusBar";
 import { useLanguage } from "./context/LanguageContext";
 
@@ -47,7 +48,7 @@ export default function App() {
       {/* Protegidas */}
       <Route element={<ProtectedRoute />}>
         <Route element={<ProtectedLayout />}>
-          <Route path="dashboard" element={<Dashboard />} />
+          <Route path="dashboard" element={<WelcomeGate><Dashboard /></WelcomeGate>} />
           <Route path="trades" element={<Trades />} /> {/* LISTA */}
           <Route path="trades/:id" element={<Review />} /> {/* VISTA */}
           <Route path="review/:userId" element={<UserJournal />} /> {/* ADMIN: journal de otro usuario */}

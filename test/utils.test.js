@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { tradeDay, formatTradeDate } from "../src/utils/tradeTime.js";
 import { incompleteTrades, missingFields } from "../src/utils/incompleteTrades.js";
 import { localizeContent, englishFormState, englishPayload } from "../src/utils/localizedContent.js";
+import { LESSON_CARDS, LESSONS_VIDEO, withLessonsVideo } from "../src/content/journalLessons.js";
 
 // Run with TZ=America/Argentina/Buenos_Aires (see package.json): the day of a
 // trade must not move when the browser is in another zone than New York.
@@ -42,4 +43,14 @@ test("English form state round-trips list fields one per line", () => {
   const state = englishFormState({ en: { title: "T", items: ["one", "two"] } }, ["title", "items", "note"]);
   assert.deepEqual(state, { title: "T", items: "one\ntwo", note: "" });
   assert.deepEqual(englishPayload({ ...state, items: "one\n\n two " }, ["items"]), { title: "T", items: ["one", "two"], note: "" });
+});
+
+test("the lessons video is added once to the reference list", () => {
+  assert.deepEqual(withLessonsVideo([]), [LESSONS_VIDEO]);
+  const loaded = [{ _id: 1, url: "https://youtu.be/n150qHpcpyo?si=x" }, { _id: 2 }];
+  assert.equal(withLessonsVideo(loaded), loaded);
+});
+
+test("every lesson has its English version", () => {
+  for (const c of LESSON_CARDS) assert.equal(c.en.items.length, c.items.length);
 });

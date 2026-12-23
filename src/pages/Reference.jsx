@@ -4,6 +4,7 @@ import { BookOpen, Globe, PlayCircle, ExternalLink, FileText, Settings2 } from "
 import { useLanguage } from "../context/LanguageContext";
 import { localizeContent } from "../utils/localizedContent";
 import { useAuth } from "../context/AuthContext";
+import { withLessonsVideo } from "../content/journalLessons";
 import { getReferences, REFERENCE_CATEGORIES } from "../api/references";
 
 const ICONS = { book: BookOpen, site: Globe, media: PlayCircle };
@@ -59,7 +60,7 @@ export default function Reference() {
         </div>
       ) : (
         REFERENCE_CATEGORIES.map((cat) => {
-          const list = items.filter((i) => i.category === cat.id);
+          const list = withLessonsVideo(items).filter((i) => i.category === cat.id);
           const Icon = ICONS[cat.id];
           return (
             <section key={cat.id} className="mb-10">
