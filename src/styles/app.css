@@ -173,6 +173,20 @@ html[data-theme="light"] {
 .app-bar { height: 8px; background: var(--app-line); border-radius: 4px; overflow: hidden; }
 .app-bar > div { height: 100%; border-radius: 4px; }
 
+/* ---------- Lessons (welcome screen, Concepts) and monthly review ---------- */
+.app-lessons { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 16px; }
+.app-lesson { padding: 24px; scroll-margin-top: calc(var(--app-ribbon-h) + 70px); }
+.app-lesson h2 { display: flex; align-items: center; gap: 10px; margin: 0 0 16px; font-size: 20px; font-weight: 800; color: var(--app-text); }
+.app-lesson h2 svg { color: var(--app-accent); flex: none; }
+.app-lesson ol { margin: 0; padding-left: 22px; list-style: decimal; display: flex; flex-direction: column; gap: 12px; font-size: 16px; line-height: 1.5; color: var(--app-soft); }
+.app-lesson li::marker { color: var(--app-accent); font-weight: 800; }
+.app-welcome-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.app-monthly { scroll-margin-top: calc(var(--app-ribbon-h) + 70px); }
+.app-monthly form { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 16px; }
+.app-monthly form label { display: flex; flex-direction: column; justify-content: space-between; gap: 8px; font-size: 14px; font-weight: 600; color: var(--app-text); }
+.app-monthly form textarea { width: 100%; resize: vertical; font-weight: 400; }
+.app-monthly-foot { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+
 /* ---------- P/L calendar ---------- */
 .app-cal { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
 .app-cal .wd { font-size: 11px; color: var(--app-muted); font-weight: 700; text-align: center; padding-bottom: 4px; }
@@ -252,6 +266,9 @@ html[data-theme="light"] {
     box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
   }
   .app-main { padding: 14px 14px 110px; gap: 14px; }
+  .app-lesson { padding: 18px 16px; }
+  .app-lesson ol { font-size: 15px; gap: 9px; }
+  .app-welcome-actions .app-btn-primary { flex: 1 0 100%; }
   .app-statusbar { display: none !important; }
   .app-head h1 { font-size: 21px; }
   .app-head .app-tabs { width: 100%; order: 5; }
