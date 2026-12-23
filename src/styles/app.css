@@ -183,6 +183,17 @@ html[data-theme="light"] {
 .app-lesson ol { margin: 0; padding-left: 28px; list-style: decimal; display: flex; flex-direction: column; gap: 14px; font-size: 20px; line-height: 1.45; font-weight: 600; color: var(--app-text); }
 .app-lesson li::marker { color: var(--lesson-color); font-weight: 800; }
 .app-lesson li.key { color: var(--lesson-color); font-weight: 800; }
+.app-check { padding: 24px; border-color: var(--app-loss-bd); }
+.app-check.ready { border-color: var(--app-win-bd); }
+.app-check-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-bottom: 14px; }
+.app-check-head h2 { margin: 0; font-size: 22px; font-weight: 800; color: var(--app-text); }
+.app-check-status { color: var(--app-loss); font-variant-numeric: tabular-nums; }
+.app-check.ready .app-check-status { color: var(--app-win); }
+.app-check-head .app-btn { margin-left: auto; font-size: 13px; padding: 8px 12px; }
+.app-check-head .app-btn:disabled { visibility: hidden; }
+.app-check-list { display: flex; flex-direction: column; gap: 4px; }
+.app-check-list label { display: flex; align-items: flex-start; gap: 12px; padding: 9px 0; font-size: 18px; font-weight: 600; line-height: 1.4; color: var(--app-text); cursor: pointer; }
+.app-check-list input { flex: none; width: 22px; height: 22px; margin-top: 2px; accent-color: var(--app-win); cursor: pointer; }
 .app-welcome-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 .app-monthly { scroll-margin-top: calc(var(--app-ribbon-h) + 70px); }
 .app-monthly form { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 16px; }
