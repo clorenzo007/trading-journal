@@ -11,7 +11,7 @@ const REPEATS_PER_HALF = 4;
  */
 export default function DisciplineRibbon() {
   const { t } = useLanguage();
-  const words = WORDS.map((word) => t(word));
+  const words = WORDS.map((word, i) => `${i + 1}. ${t(word)}`);
   const half = Array.from({ length: REPEATS_PER_HALF }, () => words).flat();
   return (
     <div className="app-ribbon" role="img" aria-label={words.join(", ")}>
