@@ -121,7 +121,7 @@ export default function ProtectedLayout() {
         <NavLink to="/new-trade" className="app-btn app-btn-primary">
           <Plus size={16} strokeWidth={2.6} /> {t("Nuevo trade")}
         </NavLink>
-        <NavLink to="/quick-trade" className="app-btn" style={{ justifyContent: "center", fontSize: 13 }}>
+        <NavLink to="/quick-trade" className="app-btn app-btn-quick" style={{ justifyContent: "center", fontSize: 13 }}>
           <Zap size={14} /> {t("Carga rápida")}
         </NavLink>
         <NavList />
