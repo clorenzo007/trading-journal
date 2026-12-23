@@ -9,8 +9,6 @@ import {
 } from "../api/concepts";
 import { Plus, Edit2, Trash2, Save, MoveVertical, Image as ImageIcon, X } from "lucide-react";
 import ConceptFormModal from "../components/concepts/ConceptFormModal";
-import LessonCards from "../components/lessons/LessonCards";
-import { LESSON_CARDS } from "../content/journalLessons";
 import { useLanguage } from "../context/LanguageContext";
 import { localizeContent } from "../utils/localizedContent";
 
@@ -127,15 +125,6 @@ export default function Concepts() {
             </h2>
 
             <nav className="space-y-2 text-sm flex flex-col">
-              {LESSON_CARDS.map((raw) => localizeContent(raw, lang)).map((c) => (
-                <a
-                  key={c.id}
-                  href={`#${c.id}`}
-                  className="block text-zinc-400 hover:text-white hover:bg-zinc-800/50 px-3 py-2 rounded-md transition-colors truncate"
-                >
-                  {c.title}
-                </a>
-              ))}
               {concepts.map((raw) => localizeContent(raw, lang)).map((c) => (
                 <a
                   key={c._id}
@@ -180,8 +169,6 @@ export default function Concepts() {
               </button>
             )}
           </header>
-
-          <LessonCards />
 
           {/* ===== LIST ===== */}
           {loading ? (

@@ -161,7 +161,7 @@ export default function TradeWizard() {
   // ======================
   const next = () => setStep((s) => Math.min(s + 1, TOTAL_STEPS - 1));
   const back = () => setStep((s) => Math.max(s - 1, 0));
-  const cancel = () => navigate("/dashboard");
+  const cancel = () => navigate("/dashboard", { state: { skipWelcome: true } });
 
   const update = (patch) => setTrade((prev) => ({ ...prev, ...patch }));
 
@@ -228,7 +228,7 @@ export default function TradeWizard() {
         await uploadReviewImage(savedTrade._id, trade._reviewImageFile);
       }
 
-      navigate("/dashboard");
+      navigate("/dashboard", { state: { skipWelcome: true } });
     } catch (err) {
       console.error(err);
       setError(t("Failed to save trade"));

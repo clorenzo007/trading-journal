@@ -6,10 +6,6 @@ import { useLanguage } from "../context/LanguageContext";
 /** Lessons to read before the Dashboard (see WelcomeGate). */
 export default function Welcome({ onContinue }) {
   const { t } = useLanguage();
-  const goToDashboard = () => {
-    window.scrollTo(0, 0);
-    onContinue();
-  };
   return (
     <div className="app-page app-stack">
       <div className="app-head">
@@ -22,7 +18,7 @@ export default function Welcome({ onContinue }) {
       <LessonCards />
 
       <div className="app-welcome-actions">
-        <button type="button" className="app-btn app-btn-primary" onClick={goToDashboard}>
+        <button type="button" className="app-btn app-btn-primary" onClick={onContinue}>
           {t("Ir al Dashboard")} <ArrowRight size={16} />
         </button>
         <Link to="/emotional-analysis#revision-mensual" className="app-btn">

@@ -173,9 +173,9 @@ html[data-theme="light"] {
 .app-bar { height: 8px; background: var(--app-line); border-radius: 4px; overflow: hidden; }
 .app-bar > div { height: 100%; border-radius: 4px; }
 
-/* ---------- Lessons (welcome screen, Concepts) and monthly review ---------- */
+/* ---------- Lessons (welcome screen) and monthly review ---------- */
 .app-lessons { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 16px; }
-.app-lesson { padding: 24px; scroll-margin-top: calc(var(--app-ribbon-h) + 70px); }
+.app-lesson { padding: 24px; }
 .app-lesson h2 { display: flex; align-items: center; gap: 10px; margin: 0 0 18px; font-size: 26px; font-weight: 800; color: var(--lesson-title); }
 .app-lesson-reglas { --lesson-color: var(--app-warn); --lesson-title: var(--app-loss); }
 .app-lesson-mentalidad { --lesson-color: var(--app-accent); --lesson-title: var(--app-win); }

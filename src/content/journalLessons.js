@@ -1,5 +1,5 @@
 /**
- * Lessons shown on the welcome screen (before the Dashboard) and in Concepts.
+ * Lessons shown on the welcome screen, before the Dashboard.
  * Same shape as a concept: Spanish text in the main fields, English in `en`.
  * `highlight`: positions (from 0) of the items shown in color.
  */

@@ -1,6 +1,5 @@
 import { createContext, useContext, useEffect, useState } from "react";
 import axios from "axios";
-import { resetWelcome } from "../utils/welcome";
 
 const AuthContext = createContext(null);
 
@@ -41,7 +40,6 @@ export function AuthProvider({ children }) {
     localStorage.removeItem("user");
     localStorage.removeItem("token");
     localStorage.removeItem("activeAccountId"); // 💥 FIX CRÍTICO
-    resetWelcome();
     delete axios.defaults.headers.common["Authorization"];
 
     // 🔥 Reset total de contextos

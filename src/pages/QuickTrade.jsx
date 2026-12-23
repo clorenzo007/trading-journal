@@ -61,7 +61,7 @@ export default function QuickTrade() {
         reason_for_entry: TO_COMPLETE,
         source: "quick",
       });
-      navigate(created?._id ? `/trades/${created._id}` : "/dashboard");
+      navigate(created?._id ? `/trades/${created._id}` : "/dashboard", { state: { skipWelcome: true } });
     } catch (err) {
       setError(t(err.message || "No se pudo guardar el trade"));
       setSaving(false);
