@@ -1,7 +1,6 @@
 import { Link } from "react-router-dom";
 import { ArrowRight, HeartPulse, Library } from "lucide-react";
 import LessonCards from "../components/lessons/LessonCards";
-import PreTradeChecklist from "../components/lessons/PreTradeChecklist";
 import { useLanguage } from "../context/LanguageContext";
 
 /** Lessons to read before the Dashboard (see WelcomeGate). */
@@ -17,7 +16,6 @@ export default function Welcome({ onContinue }) {
       </div>
 
       <LessonCards />
-      <PreTradeChecklist />
 
       <div className="app-welcome-actions">
         <button type="button" className="app-btn app-btn-primary" onClick={onContinue}>
