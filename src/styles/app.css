@@ -131,6 +131,8 @@ html[data-theme="light"] {
 .app-btn:hover { color: var(--app-text); border-color: var(--app-line-2); }
 .app-btn-primary { background: var(--app-accent); color: var(--app-on-accent); border-color: transparent; font-weight: 800; }
 .app-btn-primary:hover { color: var(--app-on-accent); filter: brightness(1.06); }
+.app-btn-quick, .app-btn-quick:hover { background: #fef3a0; color: #0b0e13; border-color: transparent; font-weight: 700; }
+.app-btn-quick:hover { filter: brightness(0.96); }
 .app-btn-icon { width: 36px; height: 36px; padding: 0; border-radius: 10px; }
 
 /* ---------- Main ---------- */
