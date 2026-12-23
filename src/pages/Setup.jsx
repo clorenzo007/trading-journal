@@ -225,7 +225,7 @@ export default function Setup() {
       <div className="flex flex-col lg:flex-row gap-6">
         {/* Navigation: horizontal scroll on mobile, sidebar on desktop */}
         <nav className="lg:w-64 shrink-0">
-          <div className="flex lg:flex-col gap-2 lg:gap-5 overflow-x-auto no-scrollbar pb-1 lg:pb-0 lg:sticky lg:top-4">
+          <div className="flex lg:flex-col gap-2 lg:gap-5 overflow-x-auto no-scrollbar pb-1 lg:pb-0 lg:sticky lg:top-[calc(var(--app-ribbon-h)+1rem)]">
             {Object.entries(groups).map(([group, items]) => (
               <div key={group} className="flex lg:flex-col gap-2 lg:gap-1 shrink-0">
                 <div className="hidden lg:block text-[10px] font-black uppercase tracking-[0.2em] text-zinc-500 px-3 mb-1">
