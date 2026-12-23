@@ -7,6 +7,12 @@
  */
 export const translations = {
   es: {
+    "PLAN": "PLANIFICAR",
+    "EXECUTE": "EJECUTAR",
+    "RECORD": "REGISTRAR",
+    "REVIEW": "REVISAR",
+    "ADJUST": "AJUSTAR",
+    "REPEAT": "REPETIR",
     "Paste a screenshot with Ctrl+V: it goes to the box under the mouse, or to the first empty one.": "Pegá un screenshot con Ctrl+V: va al recuadro que tengas bajo el mouse, o al primero vacío.",
     "Email is required": "Ingresá tu email",
     "Email, code and new password are required": "Ingresá email, código y contraseña nueva",

@@ -4,6 +4,7 @@ import { Zap,
   LayoutDashboard, List, HeartPulse, CalendarX, Crosshair, BookOpen, Upload,
   Wallet, Settings, Library, CircleHelp, Plus, LogOut, MoreHorizontal, X,
 } from "lucide-react";
+import DisciplineRibbon from "./DisciplineRibbon";
 import LoadingBar from "./LoadingBar";
 import Watermark from "./Watermark";
 import { useAuth } from "../../context/AuthContext";
@@ -99,6 +100,7 @@ export default function ProtectedLayout() {
     <div className="app-shell">
       <Watermark />
       <LoadingBar />
+      <DisciplineRibbon />
 
       {/* ===== Phone: top bar ===== */}
       <header className="app-top">

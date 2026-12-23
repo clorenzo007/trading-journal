@@ -1,10 +1,11 @@
-@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Madimi+One&family=Manrope:wght@400;500;600;700;800&display=swap");
 
 /* ===========================================================================
    App shell + dashboard design ("C · App").
    Tokens: dark by default, light values when the light theme is on.
    =========================================================================== */
 :root {
+  --app-ribbon-h: 52px;
   --app-bg: #0b0e13;
   --app-side: #0f131a;
   --app-card: #121722;
@@ -49,6 +50,7 @@ html[data-theme="light"] {
 .app-shell {
   display: flex;
   min-height: 100vh;
+  padding-top: var(--app-ribbon-h);
   background: var(--app-bg);
   color: var(--app-text);
   font-family: Manrope, system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -58,13 +60,29 @@ html[data-theme="light"] {
 .app-win { color: var(--app-win); }
 .app-loss { color: var(--app-loss); }
 
+/* ---------- Discipline ribbon (always moving, top of every page) ---------- */
+.app-ribbon {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1045;
+  height: var(--app-ribbon-h); overflow: hidden;
+  display: flex; align-items: center;
+  background: var(--app-accent); color: var(--app-on-accent);
+  font-family: "Madimi One", Manrope, sans-serif; font-size: 34px; font-weight: 700; line-height: 1; letter-spacing: 0.04em;
+  pointer-events: none; user-select: none;
+}
+.app-ribbon-track { display: flex; flex: none; animation: app-ribbon-scroll 70s linear infinite; }
+.app-ribbon-half { display: flex; flex: none; }
+.app-ribbon-half span { flex: none; white-space: nowrap; }
+.app-ribbon-half span::after { content: "\2022"; margin: 0 0.6em; opacity: 0.5; }
+@keyframes app-ribbon-scroll { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .app-ribbon-track { animation: none; } }
+
 /* ---------- Sidebar (desktop) ---------- */
 .app-side {
   flex: 0 0 236px;
   width: 236px;
   position: sticky;
-  top: 0;
-  height: 100vh;
+  top: var(--app-ribbon-h);
+  height: calc(100vh - var(--app-ribbon-h));
   overflow-y: auto;
   background: var(--app-side);
   border-right: 1px solid var(--app-line);
@@ -118,7 +136,7 @@ html[data-theme="light"] {
 /* ---------- Main ---------- */
 .app-main { flex: 1; min-width: 0; padding: 26px 32px 72px; display: flex; flex-direction: column; gap: 20px; }
 /* Full-page views inside main (trade wizard): cover the content area, not the sidebar. */
-.app-fullpage { position: fixed; top: 0; right: 0; bottom: 0; left: 236px; }
+.app-fullpage { position: fixed; top: var(--app-ribbon-h); right: 0; bottom: 0; left: 236px; }
 .app-page { min-width: 0; }
 
 .app-head { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
@@ -206,11 +224,13 @@ html[data-theme="light"] {
 }
 
 @media (max-width: 899px) {
+  :root { --app-ribbon-h: 40px; }
+  .app-ribbon { font-size: 24px; }
   .app-shell { flex-direction: column; }
   .app-side { display: none; }
   .app-fullpage { left: 0; }
   .app-top {
-    display: flex; position: sticky; top: 0; z-index: 1040; align-items: center; gap: 10px;
+    display: flex; position: sticky; top: var(--app-ribbon-h); z-index: 1040; align-items: center; gap: 10px;
     padding: 10px 14px; background: var(--app-side); border-bottom: 1px solid var(--app-line);
   }
   .app-top .app-select { width: auto; max-width: 46vw; padding: 7px 8px; font-size: 12px; }
