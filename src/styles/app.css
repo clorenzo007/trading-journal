@@ -76,6 +76,29 @@ html[data-theme="light"] {
 @keyframes app-ribbon-scroll { to { transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce) { .app-ribbon-track { animation: none; } }
 
+/* ---------- Fun line in the status bar ---------- */
+.app-fun {
+  flex: 1; min-width: 0; margin: -3px 24px; padding: 0; background: none; border: 0; cursor: pointer;
+  display: flex; justify-content: center; overflow: hidden;
+  font: inherit; font-size: 13px; color: var(--app-soft);
+}
+.app-fun:focus-visible { outline: 2px solid var(--app-accent); outline-offset: -2px; border-radius: 6px; }
+.app-fun-item { display: flex; align-items: center; gap: 10px; min-width: 0; animation: app-fun-in 0.5s ease-out; }
+.app-fun-icon { flex: none; display: inline-block; font-size: 17px; line-height: 22px; }
+.app-fun-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.app-fun-answer { flex: none; color: var(--app-accent); animation: app-fun-pop 0.4s ease-out; }
+.app-fun-float { animation: app-fun-float 2.4s ease-in-out infinite; }
+.app-fun-pulse { animation: app-fun-pulse 1.8s ease-in-out infinite; }
+.app-fun-wiggle { animation: app-fun-wiggle 1.6s ease-in-out infinite; }
+.app-fun-walk { animation: app-fun-walk 3s ease-in-out infinite; }
+@keyframes app-fun-in { from { opacity: 0; transform: translateY(100%); } }
+@keyframes app-fun-pop { from { opacity: 0; transform: scale(0.6); } }
+@keyframes app-fun-float { 50% { transform: translateY(-3px); } }
+@keyframes app-fun-pulse { 50% { transform: scale(1.18); } }
+@keyframes app-fun-wiggle { 25% { transform: rotate(-14deg); } 75% { transform: rotate(14deg); } }
+@keyframes app-fun-walk { 25% { transform: translateX(-5px) rotate(-6deg); } 75% { transform: translateX(5px) rotate(6deg); } }
+@media (prefers-reduced-motion: reduce) { .app-fun-item, .app-fun-icon, .app-fun-answer { animation: none; } }
+
 /* ---------- Sidebar (desktop) ---------- */
 .app-side {
   flex: 0 0 236px;

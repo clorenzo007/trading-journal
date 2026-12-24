@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { Database, Wifi, WifiOff, Keyboard, Globe } from 'lucide-react';
 import { api } from '../../api/api';
 import { useLanguage } from '../../context/LanguageContext';
+import FunBar from './FunBar';
 
 export default function StatusBar() {
   const [network, setNetwork] = useState(navigator.onLine);
@@ -78,6 +79,8 @@ export default function StatusBar() {
           <span className="hidden sm:inline">{t(dbText)}</span>
         </div>
       </div>
+
+      <FunBar />
 
       <div className="flex items-center gap-4">
         <div className="flex items-center gap-1.5" title={t("Language")}>
