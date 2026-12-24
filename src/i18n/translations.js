@@ -789,6 +789,7 @@ export const translations = {
     "Activas": "Active",
     "Activá una cuenta desde": "Activate an account from",
     "Antes de entrar": "Before entering",
+    "Clic para ver otra": "Click for another one",
     "Archivadas": "Archived",
     "Archivar": "Archive",
     "Archivo de operaciones": "Trades file",
