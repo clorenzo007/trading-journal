@@ -98,7 +98,16 @@ export default function TradePreviewModal({ trade, onClose, onEdit }) {
         </div>
       </div>
 
-      {viewer && <FullscreenViewer src={viewer} onClose={() => setViewer(null)} />}
+      {viewer && (
+        <FullscreenViewer
+          src={viewer}
+          images={[
+            { url: trade.entryImage?.url, label: "Entry Image" },
+            { url: trade.reviewImage?.url, label: "Review Image" },
+          ]}
+          onClose={() => setViewer(null)}
+        />
+      )}
     </div>
   );
 }
