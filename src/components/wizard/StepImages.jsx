@@ -182,7 +182,13 @@ export default function StepImages({ trade, setTrade, onNext, onBack }) {
         ))}
       </div>
 
-      {view && <FullscreenViewer src={view} onClose={() => setView(null)} />}
+      {view && (
+        <FullscreenViewer
+          src={view}
+          images={IMAGE_SLOTS.map((s) => ({ url: trade[s.key]?.url, label: s.label }))}
+          onClose={() => setView(null)}
+        />
+      )}
 
       <div className="flex justify-between pt-6 border-t border-zinc-800">
         <button

@@ -19,6 +19,12 @@ function Row({ label, value }) {
   );
 }
 
+const TRADE_IMAGES = [
+  ["contextImage", "Contexto (HTF)"],
+  ["entryImage", "Entrada"],
+  ["reviewImage", "Cierre"],
+];
+
 /**
  * Trade Review Page.
  * Detailed view of a single trade, including all fields and attached images.
@@ -103,11 +109,7 @@ export default function Review() {
 
       {/* IMAGES: context, entry, close */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        {[
-          ["contextImage", "Contexto (HTF)"],
-          ["entryImage", "Entrada"],
-          ["reviewImage", "Cierre"],
-        ].map(([key, label]) => (
+        {TRADE_IMAGES.map(([key, label]) => (
           <div key={key} className="ficha-panel p-3">
             <div className="text-sm font-semibold mb-2" style={{ color: "var(--brand-title)" }}>{t(label)}</div>
             {trade[key]?.url ? (
@@ -170,7 +172,11 @@ export default function Review() {
 
       {/* FULLSCREEN VIEWER */}
       {viewer && (
-        <FullscreenViewer src={viewer} onClose={() => setViewer(null)} />
+        <FullscreenViewer
+          src={viewer}
+          images={TRADE_IMAGES.map(([key, label]) => ({ url: trade[key]?.url, label }))}
+          onClose={() => setViewer(null)}
+        />
       )}
     </div>
   );

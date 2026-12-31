@@ -218,6 +218,9 @@ export default function NoTradeDays() {
     return { byReason, played, withAnswer };
   }, [days]);
 
+  // Saved + not yet uploaded images of the form, browsable together in the viewer
+  const formImages = [...(form.images || []), ...pending.map((p) => ({ url: p.preview }))];
+
   return (
     <div className="container py-4">
       <h1 className="h3 fw-bold mb-1">{t("Días sin trade")}</h1>
@@ -452,7 +455,7 @@ export default function NoTradeDays() {
                     <Thumb
                       key={img.public_id}
                       src={img.url}
-                      onOpen={() => setViewer(img.url)}
+                      onOpen={() => setViewer({ src: img.url, images: formImages })}
                       onRemove={() => removeSaved(img)}
                     />
                   ))}
@@ -461,7 +464,7 @@ export default function NoTradeDays() {
                       key={p.preview}
                       src={p.preview}
                       pending
-                      onOpen={() => setViewer(p.preview)}
+                      onOpen={() => setViewer({ src: p.preview, images: formImages })}
                       onRemove={() => removePending(i)}
                     />
                   ))}
@@ -534,7 +537,7 @@ export default function NoTradeDays() {
                               key={img.public_id}
                               src={img.url}
                               alt=""
-                              onClick={() => setViewer(img.url)}
+                              onClick={() => setViewer({ src: img.url, images: d.images })}
                               className="rounded border border-zinc-700 cursor-pointer"
                               style={{ width: 40, height: 40, objectFit: "cover" }}
                             />
@@ -566,7 +569,7 @@ export default function NoTradeDays() {
         </div>
       )}
 
-      {viewer && <FullscreenViewer src={viewer} onClose={() => setViewer(null)} />}
+      {viewer && <FullscreenViewer {...viewer} onClose={() => setViewer(null)} />}
     </div>
   );
 }
